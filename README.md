@@ -64,15 +64,28 @@ et webhotell med bare filservering holder.
 
 ## Lokal visning
 
-Dev-serveren serverer fra en **lokal** kopi, ikke fra delingen — se
-`Oppdrag til Roar - dev-servere skal ikke servere fra Z.md` i `nettside-Roar/`
-for hvorfor.
+**Serveren leser aldri fra delingen.** Den serverer en lokal kopi. Se
+`.claude/preview/README.md` for hele årsakskjeden — kort fortalt holder en
+server med `--directory` inn på `Z:` åpne filhåndtak mot en ustabil SMB-deling,
+og det er dét som har ødelagt Claude-installasjonen på PC-en gjentatte ganger.
+
+**På PC:** start `alnainvest` fra `.claude/launch.json` (port 8743).
+`preview.py` kopierer til `C:\Ubicu\preview\alnainvest` og serverer derfra.
+Kopieringen skjer automatisk ved oppstart.
+
+**På Mac:** oppdater kopien først, og start så `alnainvest-mac` (samme port):
 
 ```bash
-rsync -a --delete --exclude='._*' --exclude='.DS_Store' ./ /private/tmp/claude-501/alnainvest-preview/
+rsync -a --delete --exclude='.git' --exclude='._*' --exclude='.DS_Store' \
+  /Volumes/claude/nettside-Roar/alnainvest.no/ "$HOME/Ubicu/preview/alnainvest/"
 ```
 
-Deretter `alnainvest-lokal` i `.claude/launch.json` (port 8743).
+Kopieringen ligger utenfor serveren på Mac fordi den startede prosessen ikke får
+lese `/Volumes/claude` i det hele tatt. Det betyr også at den strukturelt ikke
+*kan* røre delingen.
+
+Kopien er statisk. Har du kjørt `bygg.py`, må du kjøre `rsync` på nytt (eller
+`preview.py alnainvest --bare-kopier` på PC) før du ser endringen.
 
 ---
 
