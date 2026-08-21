@@ -1,0 +1,1981 @@
+/* =========================================================================
+   Alna Invest AS — stilark
+
+   Mørkt tema. Merkevareblå #0066CB er hentet fra den gamle logoen og
+   videreført, men den kan ikke bære tekst på mørk bunn (3,2:1 mot flate-1),
+   så den brukes kun som FLATE og i logoen. Blå tekst bruker --blaa-lys.
+   Komplementærfargen til blåen er varm — vi bruker messing, dempet nok til
+   å lese som materiale framfor farge.
+
+   Fontene er selvhostet: ingen tredjepartskall, ingen sporing.
+   ========================================================================= */
+
+/* --- Fonter -------------------------------------------------------------- */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('../fonter/schibsted-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('../fonter/schibsted-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../fonter/fraunces-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../fonter/fraunces-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* --- Designtokens -------------------------------------------------------- */
+:root {
+  /* Flater. Merk at flate-2 knapt er lysere enn flate-1 — separasjonen
+     kommer fra hårstreker, ikke fra lysere kort. Tydelige trinn her er
+     nettopp det som får en mørk nettside til å ligne et kontrollpanel. */
+  --bunn: #080c14;
+  --flate-1: #0e1826; /* fra logoens mørke tone */
+  --flate-2: #141f30;
+
+  /* Hårstreker */
+  --linje-svak: rgba(255, 255, 255, 0.055);
+  --linje: rgba(255, 255, 255, 0.09);
+  --linje-sterk: rgba(255, 255, 255, 0.16);
+
+  /* Tekst. Aldri rent hvitt — det stråler ut mot den mørke bunnen. */
+  --tekst: #e4e8ef;
+  --bein: #ede7da; /* varm off-white, til display-serifen */
+  --dempet: rgba(255, 255, 255, 0.62);
+  --svak: rgba(255, 255, 255, 0.45);
+
+  /* Merkevareblå. --blaa er FLATE og logo. --blaa-lys er all blå tekst. */
+  --blaa: #0066cb;
+  --blaa-dyp: #00509f;
+  --blaa-lys: #5aa9ff;
+
+  /* Messing — komplementærfargen. Sparsomt: stikkord, indeksnumre,
+     fokusring, én oppfordring per skjermbilde. Aldri brødtekst. */
+  --messing: #c9a227;
+  --messing-lys: #d8b54a;
+
+  /* Typografi */
+  --sans: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Helvetica, Arial, sans-serif;
+  --serif: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  /* WONK 1 gir de skrå terminalene som skiller Fraunces fra en klassisk
+     serif. opsz settes per størrelse: høy verdi til display, lav til de
+     mindre displaystørrelsene, slik fonten er tegnet for. */
+  --var-display: 'opsz' 144, 'SOFT' 0, 'WONK' 1;
+  --var-display-liten: 'opsz' 48, 'SOFT' 0, 'WONK' 1;
+
+  --t-hero: clamp(2.75rem, 8.4vw, 9.5rem);
+  --t-h2: clamp(2.1rem, 5.4vw, 5.25rem);
+  --t-h3: clamp(1.375rem, 2.5vw, 2rem);
+  --t-tall: clamp(3.25rem, 7.4vw, 7.5rem);
+  --t-brod: clamp(1rem, 0.95vw, 1.125rem);
+  --t-etikett: clamp(0.6875rem, 0.72vw, 0.8125rem);
+
+  /* Mål */
+  --bredde: 1320px;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --luft: clamp(5rem, 11vw, 10rem);
+  --radius: 2px;
+
+  /* Bevegelse */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ut: cubic-bezier(0.19, 1, 0.22, 1);
+  --rask: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Grunnlag ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 7rem;
+  background: var(--bunn);
+}
+
+body {
+  margin: 0;
+  background: var(--bunn);
+  color: var(--tekst);
+  font-family: var(--sans);
+  font-size: var(--t-brod);
+  /* Lys tekst på mørk bunn stråler og leser tyngre enn den er.
+     Derfor NED i vekt, ikke opp — og et hår ekstra sporing. */
+  font-weight: 380;
+  line-height: 1.62;
+  letter-spacing: 0.01em;
+  /* clip, ikke hidden: hidden ville drept alle position:sticky under seg */
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Kornstruktur over hele siden. Statisk — animert korn ville tvunget
+   full ommaling av skjermen 60 ganger i sekundet, uten at noen ser det. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Messing er den eneste fargen som er lys nok til å bli sett som fokusring
+   mot nesten svart — 9,9:1. Blåen ville nesten forsvunnet. */
+:focus-visible {
+  outline: 2px solid var(--messing-lys);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--messing);
+  color: var(--bunn);
+}
+
+/* --- Typografi ----------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+h1,
+.d1 {
+  font-family: var(--serif);
+  font-size: var(--t-hero);
+  font-weight: 500;
+  font-variation-settings: var(--var-display);
+  /* Under 1 ved displaystørrelser. Dette ene tallet gjør mest for følelsen. */
+  line-height: 0.9;
+  letter-spacing: -0.026em;
+  color: var(--bein);
+  /* Norske sammensatte ord er lange. Uten dette sprekker «Eiendomsutleie»
+     ut av skjermen på mobil ved disse størrelsene. */
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+h2,
+.d2 {
+  font-family: var(--serif);
+  font-size: var(--t-h2);
+  font-weight: 500;
+  font-variation-settings: var(--var-display);
+  line-height: 0.94;
+  letter-spacing: -0.024em;
+  color: var(--bein);
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+h3 {
+  font-family: var(--sans);
+  font-size: var(--t-h3);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+
+h4 {
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 1.15em;
+  text-wrap: pretty;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.ingress {
+  font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+  line-height: 1.55;
+  font-weight: 350;
+  color: var(--dempet);
+  max-width: 46ch;
+}
+
+/* Stikkord — messing, kraftig sperret, alltid små versaler */
+.stikkord {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 1.75rem;
+  font-family: var(--sans);
+  font-size: var(--t-etikett);
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--messing);
+}
+
+.stikkord::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.liten {
+  font-size: 0.9375rem;
+  color: var(--dempet);
+}
+
+/* --- Oppsett ------------------------------------------------------------- */
+.ramme {
+  width: 100%;
+  max-width: var(--bredde);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.seksjon {
+  padding-block: var(--luft);
+}
+
+.seksjon--tett {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+}
+
+.flate-1 {
+  background: var(--flate-1);
+}
+
+.delt {
+  display: grid;
+  gap: clamp(2rem, 5vw, 5.5rem);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .delt {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+
+  .delt--midt {
+    align-items: center;
+  }
+
+  .delt--lik {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.seksjonshode {
+  max-width: 62ch;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.seksjonshode p {
+  margin-top: 1.4rem;
+}
+
+/* Panel som legger seg OVER seksjonen foran. Sammen med et fastlåst
+   bakgrunnsbilde er dette det som gir dybde: bildet blir liggende, panelet
+   sklir opp over det. */
+.overlapp {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(-8rem, -6.5vw, -3.5rem);
+  background: var(--flate-1);
+  border-top: 1px solid var(--linje-sterk);
+}
+
+/* --- Fastlåst bakgrunnsbilde --------------------------------------------
+   clip-path på forelderen gjør at position:fixed-barn fester seg til
+   DEN i stedet for til vindusruta. Det gir «bakgrunnen henger igjen»
+   uten background-attachment: fixed, som er ødelagt på iOS. */
+.fast {
+  position: relative;
+  clip-path: inset(0);
+  background: var(--bunn);
+  isolation: isolate;
+}
+
+.fast__media {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.fast__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fast__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      180deg,
+      rgba(8, 12, 20, 0.82) 0%,
+      rgba(8, 12, 20, 0.42) 32%,
+      rgba(8, 12, 20, 0.72) 72%,
+      rgba(8, 12, 20, 0.95) 100%
+    ),
+    linear-gradient(96deg, rgba(8, 12, 20, 0.78) 0%, rgba(8, 12, 20, 0) 64%);
+}
+
+.fast__innhold {
+  position: relative;
+  z-index: 2;
+}
+
+/* --- Knapper ------------------------------------------------------------- */
+.knapp {
+  --k-bg: var(--blaa);
+  --k-tekst: #fff;
+  --k-kant: var(--blaa);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.05rem 1.9rem;
+  background: var(--k-bg);
+  color: var(--k-tekst);
+  border: 1px solid var(--k-kant);
+  border-radius: 100px;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--rask), border-color var(--rask),
+    color var(--rask), transform 320ms var(--ease);
+}
+
+.knapp:hover {
+  transform: translateY(-2px);
+  --k-bg: var(--blaa-dyp);
+  --k-kant: var(--blaa-dyp);
+}
+
+.knapp svg {
+  transition: transform 320ms var(--ease);
+}
+
+.knapp:hover svg {
+  transform: translateX(4px);
+}
+
+/* Messingknappen. Én per skjermbilde — flere, og messingen slutter
+   å være en aksent. */
+.knapp--messing {
+  --k-bg: var(--messing);
+  --k-tekst: var(--bunn);
+  --k-kant: var(--messing);
+  font-weight: 600;
+}
+
+.knapp--messing:hover {
+  --k-bg: var(--messing-lys);
+  --k-kant: var(--messing-lys);
+}
+
+.knapp--tom {
+  --k-bg: transparent;
+  --k-tekst: var(--tekst);
+  --k-kant: var(--linje-sterk);
+}
+
+.knapp--tom:hover {
+  --k-bg: rgba(255, 255, 255, 0.06);
+  --k-kant: var(--linje-sterk);
+  --k-tekst: #fff;
+}
+
+.knapperad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2.5rem;
+}
+
+/* Tekstlenke med pil */
+.pil {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  color: var(--blaa-lys);
+  text-decoration: none;
+  padding-bottom: 2px;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 380ms var(--ease);
+}
+
+.pil:hover {
+  background-size: 100% 1px;
+}
+
+.pil svg {
+  transition: transform 320ms var(--ease);
+}
+
+.pil:hover svg {
+  transform: translateX(4px);
+}
+
+/* --- Toppfelt ------------------------------------------------------------ */
+.topp {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  transition: background-color 420ms var(--ease),
+    box-shadow 420ms var(--ease), backdrop-filter 420ms var(--ease);
+}
+
+.topp__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  height: 94px;
+  transition: height 420ms var(--ease);
+}
+
+.topp.er-krympet {
+  background: rgba(8, 12, 20, 0.82);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  box-shadow: inset 0 -1px 0 var(--linje);
+}
+
+.topp.er-krympet .topp__inner {
+  height: 70px;
+}
+
+.logo {
+  display: block;
+  flex: none;
+  line-height: 0;
+  /* Logoen står alltid på mørk bunn nå, så den trenger ingen omvending */
+  --logo-tekst: var(--bein);
+  --logo-merke: #fff;
+  --logo-plan: #0d1420;
+  --logo-plan-op: 0.3;
+}
+
+.logo svg {
+  width: auto;
+  height: 30px;
+  transition: height 420ms var(--ease);
+}
+
+.topp.er-krympet .logo svg {
+  height: 27px;
+}
+
+@media (min-width: 640px) {
+  .logo svg {
+    height: 38px;
+  }
+
+  .topp.er-krympet .logo svg {
+    height: 32px;
+  }
+}
+
+.meny {
+  display: none;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2.2rem);
+}
+
+@media (min-width: 1000px) {
+  .meny {
+    display: flex;
+  }
+}
+
+.meny a {
+  position: relative;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-decoration: none;
+  color: var(--dempet);
+  padding-block: 0.4rem;
+  transition: color var(--rask);
+}
+
+.meny a:hover {
+  color: var(--tekst);
+}
+
+.meny a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--messing);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 420ms var(--ease);
+}
+
+.meny a:hover::after,
+.meny a[aria-current='page']::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.meny a[aria-current='page'] {
+  color: var(--tekst);
+}
+
+.topp__hoyre {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.topp .knapp {
+  padding: 0.72rem 1.35rem;
+  font-size: 0.875rem;
+}
+
+.telefonlenke {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  text-decoration: none;
+  color: var(--dempet);
+  transition: color var(--rask), border-color var(--rask);
+}
+
+.telefonlenke:hover {
+  color: var(--tekst);
+}
+
+@media (max-width: 1179px) {
+  .telefonlenke span {
+    display: none;
+  }
+
+  .telefonlenke {
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--linje-sterk);
+    border-radius: 100px;
+  }
+}
+
+@media (max-width: 599px) {
+  .topp .knapp {
+    display: none;
+  }
+}
+
+/* Hamburger */
+.luke {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--tekst);
+}
+
+@media (min-width: 1000px) {
+  .luke {
+    display: none;
+  }
+}
+
+.luke span {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: currentColor;
+  transition: background-color var(--rask);
+}
+
+.luke span::before,
+.luke span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 340ms var(--ease), top 240ms ease;
+}
+
+.luke span::before {
+  top: -7px;
+}
+
+.luke span::after {
+  top: 7px;
+}
+
+.luke[aria-expanded='true'] span {
+  background: transparent;
+}
+
+.luke[aria-expanded='true'] span::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.luke[aria-expanded='true'] span::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* Mobilmeny */
+.mobilmeny {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: var(--bunn);
+  padding: 120px var(--gutter) 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 340ms var(--ease), transform 340ms var(--ease),
+    visibility 340ms;
+}
+
+.mobilmeny.er-apen {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.mobilmeny a {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-variation-settings: var(--var-display-liten);
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  line-height: 1.25;
+  color: var(--bein);
+  text-decoration: none;
+  padding-block: 0.4rem;
+  border-bottom: 1px solid var(--linje);
+}
+
+.mobilmeny a:last-of-type {
+  border-bottom: 0;
+}
+
+.mobilmeny .knapp {
+  margin-top: 1.75rem;
+  align-self: flex-start;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+}
+
+.mobilmeny__kontakt {
+  margin-top: auto;
+  padding-top: 2.5rem;
+  font-size: 0.9375rem;
+  color: var(--dempet);
+}
+
+/* --- Hero ---------------------------------------------------------------- */
+.hero {
+  display: flex;
+  align-items: flex-end;
+  min-height: min(100svh, 980px);
+  padding-top: 150px;
+  padding-bottom: clamp(4rem, 9vw, 8rem);
+  color: var(--tekst);
+}
+
+.hero .stikkord {
+  color: var(--messing-lys);
+}
+
+.hero h1 {
+  max-width: 15ch;
+}
+
+.hero__ingress {
+  margin-top: 2rem;
+  max-width: 50ch;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  font-weight: 350;
+  line-height: 1.6;
+  color: var(--dempet);
+}
+
+.hero__bunn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.hero__rull {
+  display: none;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: var(--t-etikett);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--svak);
+  text-decoration: none;
+  padding-bottom: 0.6rem;
+  transition: color var(--rask);
+}
+
+.hero__rull:hover {
+  color: var(--tekst);
+}
+
+@media (min-width: 860px) {
+  .hero__rull {
+    display: inline-flex;
+  }
+}
+
+.hero__rull i {
+  display: block;
+  width: 1px;
+  height: 38px;
+  background: linear-gradient(var(--messing), transparent);
+}
+
+/* Undersidebanner — samme fastlåste bakgrunn, lavere høyde */
+.banner {
+  padding-top: 178px;
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.banner h1 {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 6.6vw, 6.5rem);
+}
+
+.banner__ingress {
+  margin-top: 1.75rem;
+  max-width: 54ch;
+  color: var(--dempet);
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  font-weight: 350;
+}
+
+/* --- Brødsmuler ---------------------------------------------------------- */
+.smuler {
+  font-size: 0.8125rem;
+  letter-spacing: 0.03em;
+  margin-bottom: 2rem;
+  color: var(--svak);
+}
+
+.smuler ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.smuler li:not(:last-child)::after {
+  content: '/';
+  margin-left: 0.55rem;
+  opacity: 0.5;
+}
+
+.smuler a {
+  text-decoration: none;
+  transition: color var(--rask);
+}
+
+.smuler a:hover {
+  color: var(--tekst);
+}
+
+.smuler [aria-current='page'] {
+  color: var(--messing);
+}
+
+/* --- Nøkkeltall ---------------------------------------------------------- */
+.tallrad {
+  display: grid;
+  gap: 1px;
+  background: var(--linje);
+  border-block: 1px solid var(--linje);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 900px) {
+  .tallrad {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.tall {
+  background: var(--flate-1);
+  padding: clamp(2rem, 4vw, 3.25rem) clamp(1.1rem, 2.4vw, 2rem);
+}
+
+.tall__verdi {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-variation-settings: var(--var-display);
+  font-size: var(--t-tall);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  color: var(--bein);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.tall__tekst {
+  display: block;
+  margin-top: 1.1rem;
+  max-width: 24ch;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--dempet);
+}
+
+/* --- Redaksjonell indeks -------------------------------------------------
+   Nummerert tabell med hårstreker. Brukes både til tjenestene og til
+   prosjektlista. På store skjermer følger en bildeforhåndsvisning musa. */
+.indeks {
+  position: relative;
+  border-top: 1px solid var(--linje);
+}
+
+/* Smale skjermer: nummer og pil på én linje, navnet under, så type og sted,
+   og til slutt bildet. Brede skjermer bytter til én rad — se under. */
+.indeks__rad {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 1.5rem;
+  align-items: baseline;
+  padding: clamp(1.6rem, 3vw, 2.4rem) 0;
+  border-bottom: 1px solid var(--linje);
+  text-decoration: none;
+  color: inherit;
+  transition: padding-left 480ms var(--ease), border-color var(--rask);
+}
+
+.indeks__nr {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.indeks__pil {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.indeks__navn {
+  grid-column: 1 / -1;
+  margin-block: 0.5rem 0.55rem;
+}
+
+.indeks__type {
+  grid-column: 1;
+}
+
+.indeks__sted {
+  grid-column: 2;
+  justify-self: end;
+}
+
+@media (min-width: 860px) {
+  .indeks__rad {
+    /* fem kolonner: nummer, navn, type, sted, pil */
+    grid-template-columns:
+      4.5rem minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.8fr) 2rem;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .indeks__sted,
+  .indeks__pil {
+    justify-self: end;
+    text-align: right;
+  }
+
+  .indeks__rad:hover {
+    padding-left: 1.5rem;
+  }
+}
+
+.indeks__rad:hover {
+  border-color: var(--linje-sterk);
+}
+
+.indeks__nr {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--messing);
+  font-variant-numeric: tabular-nums;
+}
+
+.indeks__navn {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-variation-settings: var(--var-display-liten);
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.022em;
+  color: var(--bein);
+  transition: color var(--rask);
+}
+
+.indeks__rad:hover .indeks__navn {
+  color: #fff;
+}
+
+.indeks__type,
+.indeks__sted {
+  font-size: 0.9375rem;
+  color: var(--dempet);
+}
+
+.indeks__pil {
+  flex: none;
+  color: var(--svak);
+  transition: transform 420ms var(--ease), color var(--rask);
+}
+
+.indeks__rad:hover .indeks__pil {
+  transform: translateX(6px);
+  color: var(--messing);
+}
+
+/* Bildet som følger musa. Skjules helt på berøringsskjerm og for
+   tastaturbruk — der er raden i seg selv nok. */
+.indeks__forhandsvis {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 300px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.94);
+  transition: opacity 340ms var(--ease), transform 480ms var(--ease);
+  will-change: transform;
+}
+
+.indeks__forhandsvis.er-synlig {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.indeks__forhandsvis img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 859px) {
+  .indeks__forhandsvis {
+    display: none;
+  }
+}
+
+/* Bilde i selve raden, for mobil */
+.indeks__miniatyr {
+  display: block;
+  margin-top: 1.1rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius);
+  grid-column: 1 / -1;
+}
+
+.indeks__miniatyr img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 860px) {
+  .indeks__miniatyr {
+    display: none;
+  }
+}
+
+/* --- Vannrett galleri med festepunkter ----------------------------------- */
+.galleri {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(78vw, 560px);
+  gap: clamp(1rem, 2vw, 1.75rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  padding-inline: var(--gutter);
+  padding-bottom: 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--linje-sterk) transparent;
+}
+
+.galleri > * {
+  scroll-snap-align: start;
+}
+
+.galleri::-webkit-scrollbar {
+  height: 3px;
+}
+
+.galleri::-webkit-scrollbar-track {
+  background: var(--linje-svak);
+}
+
+.galleri::-webkit-scrollbar-thumb {
+  background: var(--linje-sterk);
+}
+
+.galleristyring {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.galleristyring button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background: none;
+  border: 1px solid var(--linje-sterk);
+  border-radius: 100px;
+  color: var(--dempet);
+  cursor: pointer;
+  transition: color var(--rask), border-color var(--rask),
+    background-color var(--rask);
+}
+
+.galleristyring button:hover:not(:disabled) {
+  color: var(--bunn);
+  background: var(--messing);
+  border-color: var(--messing);
+}
+
+.galleristyring button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* --- Figur --------------------------------------------------------------- */
+.figur {
+  margin: 0;
+}
+
+.figur img {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.figur figcaption {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--svak);
+}
+
+.bildepar {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 700px) {
+  .bildepar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Bilderamme med langsom innzooming når man peker */
+.bilderamme {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--flate-2);
+}
+
+.bilderamme img {
+  width: 100%;
+  transition: transform 1.1s var(--ease);
+}
+
+a:hover > .bilderamme img,
+.kort:hover .bilderamme img {
+  transform: scale(1.045);
+}
+
+/* --- Klebrig spalte ------------------------------------------------------ */
+@media (min-width: 900px) {
+  .klebrig {
+    position: sticky;
+    top: 8rem;
+  }
+}
+
+/* --- Punktlister --------------------------------------------------------- */
+.hakeliste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+@media (min-width: 620px) {
+  .hakeliste--2 {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 2.5rem;
+  }
+}
+
+.hakeliste li {
+  position: relative;
+  padding-left: 2rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--tekst);
+}
+
+.hakeliste li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 13px;
+  height: 8px;
+  border-left: 1.6px solid var(--messing);
+  border-bottom: 1.6px solid var(--messing);
+  transform: rotate(-45deg);
+}
+
+/* --- Prosesstrinn -------------------------------------------------------- */
+.trinnrad {
+  display: grid;
+  gap: 1px;
+  background: var(--linje);
+  border-block: 1px solid var(--linje);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 760px) {
+  .trinnrad {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.trinn {
+  background: var(--bunn);
+  padding: clamp(2rem, 3.6vw, 3rem) clamp(1.25rem, 2.2vw, 2rem)
+    clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.trinn__nr {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-variation-settings: var(--var-display-liten);
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1;
+  color: var(--messing);
+  margin-bottom: 1.75rem;
+  font-variant-numeric: lining-nums;
+}
+
+.trinn h3 {
+  margin-bottom: 0.7rem;
+  font-size: 1.1875rem;
+}
+
+.trinn p {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--dempet);
+}
+
+/* --- Sitat --------------------------------------------------------------- */
+/* Merk: max-width i `ch` må stå på blockquote, ikke på figure.
+   `ch` regnes ut fra elementets EGEN skriftstørrelse — på figuren er det
+   brødtekst, og boksen ble da altfor smal for displaytypen inni. */
+.sitat {
+  margin: 0;
+}
+
+.sitat blockquote {
+  margin: 0;
+  max-width: 13ch;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-variation-settings: var(--var-display);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.026em;
+  color: var(--bein);
+}
+
+.sitat figcaption {
+  margin-top: 2rem;
+  font-size: var(--t-etikett);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--svak);
+}
+
+/* --- Kort ---------------------------------------------------------------- */
+.kortrad {
+  display: grid;
+  gap: clamp(1.25rem, 2.4vw, 2rem);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .kortrad--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .kortrad--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.kort {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--flate-1);
+  border: 1px solid var(--linje);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color var(--rask), background-color var(--rask);
+}
+
+.kort:hover {
+  border-color: var(--linje-sterk);
+  background: var(--flate-2);
+}
+
+.kort__bilde {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--flate-2);
+}
+
+.kort__bilde img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+
+.kort:hover .kort__bilde img {
+  transform: scale(1.05);
+}
+
+.kort__tekst {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.kort__tekst h3 {
+  margin-bottom: 0.8rem;
+}
+
+.kort__tekst p {
+  color: var(--dempet);
+  font-size: 0.9875rem;
+}
+
+.kort__tekst .pil {
+  margin-top: auto;
+  padding-top: 1.6rem;
+  align-self: flex-start;
+}
+
+.kort__lenke {
+  text-decoration: none;
+  transition: color var(--rask);
+}
+
+.kort:hover .kort__lenke {
+  color: var(--blaa-lys);
+}
+
+.kort__lenke::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* --- Prosjektkort -------------------------------------------------------- */
+.prosjektrutenett {
+  display: grid;
+  gap: clamp(1.25rem, 2.6vw, 2.25rem);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 700px) {
+  .prosjektrutenett {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.prosjekt {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.prosjekt__bilde {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--flate-2);
+}
+
+.prosjekt__bilde img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s var(--ease);
+}
+
+.prosjekt:hover .prosjekt__bilde img {
+  transform: scale(1.05);
+}
+
+.prosjekt__merke {
+  position: absolute;
+  z-index: 2;
+  left: 1.1rem;
+  top: 1.1rem;
+  padding: 0.4rem 0.85rem;
+  background: rgba(8, 12, 20, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--linje-sterk);
+  border-radius: 100px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--messing-lys);
+}
+
+.prosjekt__tekst {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 1.25rem;
+}
+
+.prosjekt__tekst h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-variation-settings: var(--var-display-liten);
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  color: var(--bein);
+}
+
+.prosjekt__sted {
+  flex: none;
+  font-size: 0.875rem;
+  color: var(--svak);
+}
+
+/* --- Trekkspill ---------------------------------------------------------- */
+.sporsmaal {
+  border-top: 1px solid var(--linje);
+}
+
+.sporsmaal details {
+  border-bottom: 1px solid var(--linje);
+}
+
+.sporsmaal summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 1.65rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--tekst);
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--rask);
+}
+
+.sporsmaal summary::-webkit-details-marker {
+  display: none;
+}
+
+.sporsmaal summary:hover {
+  color: var(--messing-lys);
+}
+
+.sporsmaal summary::after {
+  content: '';
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-top: 0.45em;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 340ms var(--ease);
+}
+
+.sporsmaal details[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.sporsmaal__svar {
+  padding-bottom: 1.9rem;
+  max-width: 68ch;
+  color: var(--dempet);
+}
+
+.sporsmaal__svar a {
+  color: var(--blaa-lys);
+}
+
+/* --- Kontakt ------------------------------------------------------------- */
+.kontaktliste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2rem;
+}
+
+.kontaktliste dt,
+.kontaktliste__merkelapp {
+  font-size: var(--t-etikett);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--messing);
+  margin-bottom: 0.5rem;
+}
+
+.kontaktliste__verdi {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-variation-settings: var(--var-display-liten);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--bein);
+  text-decoration: none;
+  transition: color var(--rask);
+}
+
+a.kontaktliste__verdi:hover {
+  color: var(--messing-lys);
+}
+
+/* Skjema */
+.skjema {
+  display: grid;
+  gap: 1.35rem;
+}
+
+@media (min-width: 640px) {
+  .skjema__par {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.35rem;
+  }
+}
+
+.felt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.felt label {
+  font-size: var(--t-etikett);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--svak);
+}
+
+.felt input,
+.felt select,
+.felt textarea {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--tekst);
+  background: var(--flate-2);
+  border: 1px solid var(--linje);
+  border-radius: var(--radius);
+  padding: 0.95rem 1.1rem;
+  width: 100%;
+  transition: border-color var(--rask), box-shadow var(--rask);
+}
+
+.felt textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.felt select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23A3A7AD' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.1rem center;
+  background-size: 12px;
+  padding-right: 2.8rem;
+}
+
+.felt input::placeholder,
+.felt textarea::placeholder {
+  color: var(--svak);
+}
+
+.felt input:focus,
+.felt select:focus,
+.felt textarea:focus {
+  outline: none;
+  border-color: var(--messing);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.16);
+}
+
+.honning {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skjema__svar {
+  display: none;
+  padding: 1.05rem 1.2rem;
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.skjema__svar.er-synlig {
+  display: block;
+}
+
+.skjema__svar.er-ok {
+  background: rgba(0, 102, 203, 0.14);
+  color: var(--blaa-lys);
+  border: 1px solid rgba(90, 169, 255, 0.32);
+}
+
+.skjema__svar.er-feil {
+  background: rgba(201, 162, 39, 0.12);
+  color: var(--messing-lys);
+  border: 1px solid rgba(201, 162, 39, 0.34);
+}
+
+.samtykke {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--svak);
+}
+
+.samtykke a {
+  color: var(--dempet);
+}
+
+/* --- Avsluttende oppfordring --------------------------------------------- */
+.oppfordring {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--flate-1);
+  border-top: 1px solid var(--linje);
+}
+
+/* Ett svakt lyskast. Ikke en gradientsuppe — det er der grensen går. */
+.oppfordring::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -55% -15% auto auto;
+  width: 62vw;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    rgba(0, 102, 203, 0.22) 0%,
+    rgba(0, 102, 203, 0) 62%
+  );
+}
+
+.oppfordring h2 {
+  max-width: 15ch;
+}
+
+.oppfordring p {
+  margin-top: 1.6rem;
+  max-width: 46ch;
+  color: var(--dempet);
+  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+  font-weight: 350;
+}
+
+/* --- Bunnfelt ------------------------------------------------------------ */
+.bunn {
+  background: var(--bunn);
+  border-top: 1px solid var(--linje);
+  color: var(--dempet);
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+  padding-bottom: 2rem;
+  font-size: 0.9375rem;
+}
+
+.bunn__topp {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  grid-template-columns: 1fr;
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+@media (min-width: 780px) {
+  .bunn__topp {
+    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bunn .logo svg {
+  height: 34px;
+}
+
+.bunn__om {
+  margin-top: 1.6rem;
+  max-width: 34ch;
+  line-height: 1.6;
+}
+
+.bunn h2 {
+  font-family: var(--sans);
+  font-size: var(--t-etikett);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--messing);
+  margin-bottom: 1.4rem;
+}
+
+.bunn ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.bunn a {
+  text-decoration: none;
+  transition: color var(--rask);
+}
+
+.bunn a:hover {
+  color: var(--tekst);
+}
+
+.bunn__strek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--linje);
+  font-size: 0.8125rem;
+  color: var(--svak);
+}
+
+.bunn__strek ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+/* --- Hopp til innhold ---------------------------------------------------- */
+.hopplenke {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 200;
+  padding: 0.8rem 1.3rem;
+  background: var(--messing);
+  color: var(--bunn);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-180%);
+  transition: transform 240ms var(--ease);
+}
+
+.hopplenke:focus {
+  transform: none;
+}
+
+/* --- Stripe for forhåndsvisning ------------------------------------------ */
+.forhandsvisning {
+  position: fixed;
+  z-index: 120;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.9rem;
+  padding: 0.7rem clamp(1rem, 4vw, 2rem);
+  background: rgba(8, 12, 20, 0.95);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-top: 1px solid var(--messing);
+  color: var(--dempet);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.forhandsvisning strong {
+  flex: none;
+  padding: 0.16rem 0.6rem;
+  background: var(--messing);
+  border-radius: 100px;
+  color: var(--bunn);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.forhandsvisning a {
+  color: var(--blaa-lys);
+}
+
+.forhandsvisning__av {
+  margin-left: auto;
+  color: var(--svak);
+}
+
+@media (max-width: 760px) {
+  .forhandsvisning__av {
+    display: none;
+  }
+}
+
+body:has(.forhandsvisning) .bunn {
+  padding-bottom: 6rem;
+}
+
+/* =========================================================================
+   BEVEGELSE
+   Grunntilstanden er ferdig og synlig. All bevegelse ligger inne i
+   `prefers-reduced-motion: no-preference`, slik at ingenting kan bli
+   stående usynlig hos noen som har slått av animasjoner — eller i en
+   nettleser som mangler funksjonen.
+   ========================================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Innsig ved rulling */
+  .sig {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 800ms var(--ease), transform 800ms var(--ease);
+  }
+
+  .sig.er-inne {
+    opacity: 1;
+    transform: none;
+  }
+
+  .sig-1 {
+    transition-delay: 80ms;
+  }
+  .sig-2 {
+    transition-delay: 160ms;
+  }
+  .sig-3 {
+    transition-delay: 240ms;
+  }
+  .sig-4 {
+    transition-delay: 320ms;
+  }
+
+  /* Overskrifter som avdekkes linjevis skal ikke også tone inn som helhet —
+     de deler bare observatøren som setter .er-inne. */
+  .sig.linjer {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  /* Linjevis avdekking av display-tekst. 110 %, ikke 100 % — 100 %
+     etterlater en hårfin flis av underlengdene, som leser som en feil. */
+  .linje {
+    display: block;
+    overflow: hidden;
+  }
+
+  .linje > span {
+    display: block;
+    transform: translateY(110%);
+    transition: transform 900ms var(--ease-ut);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  .er-inne .linje > span {
+    transform: none;
+  }
+
+  /* Langsom innzooming på heltebildet, én gang */
+  .fast__media img {
+    animation: sakte-zoom 24s var(--ease) forwards;
+  }
+
+  @keyframes sakte-zoom {
+    from {
+      transform: scale(1.1);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* Overganger mellom sider. Additiv — nettlesere uten støtte navigerer
+     som før, uten at noe mangler. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 380ms;
+  }
+}
+
+/* --- Utskrift ------------------------------------------------------------ */
+@media print {
+  .topp,
+  .mobilmeny,
+  .oppfordring,
+  .hero__rull,
+  .forhandsvisning,
+  .galleristyring,
+  body::after {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .sig,
+  .linje > span {
+    opacity: 1;
+    transform: none;
+  }
+}

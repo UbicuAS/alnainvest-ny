@@ -1,0 +1,238 @@
+# alnainvest.no — ny nettside
+
+Ny nettside for **Alna Invest AS** (org.nr. 954 976 262), laget av Ubicu AS.
+
+**Forhåndsvisning:** https://alnainvest.ubicu.cloud/ (GitHub Pages, deploy fra `main`)
+**Kundens side i drift:** https://www.alnainvest.no/ — **ikke rørt.**
+
+Siden er ren, statisk HTML. Ingen rammeverk, ingen byggeverktøykjede å holde i
+live, ingen `node_modules`. Det eneste byggesteget er `bygg.py`, og det er der
+fordi ni sider deler samme topp- og bunnfelt — se «Hvorfor et byggesteg» under.
+
+---
+
+## ⚠️ Forhåndsvisning kontra drift — én bryter
+
+`alnainvest.ubicu.cloud` er en **forhåndsvisning for kundegodkjenning**, ikke
+kundens side i drift. Innholdet er nesten identisk med dagens `alnainvest.no`,
+og to like sider konkurrerer om de samme søkeordene — til skade for kundens
+egen synlighet.
+
+Alt dette styres av **`FORHANDSVISNING`** øverst i `bygg.py`. Den slår av og på
+fire ting samtidig:
+
+| # | Sperre | Hvor det havner |
+|---|--------|-----------------|
+| 1 | `noindex, nofollow, noarchive` | `<head>` på hver side |
+| 2 | `Disallow: /`, ingen sitemap-henvisning | `robots.txt` |
+| 3 | Synlig stripe nederst på hver side | `.forhandsvisning` i `css/stil.css` |
+| 4 | Skjemaet forklarer at det ikke sender ennå | `js/side.js` |
+
+I tillegg bytter den **domenet** som brukes i `canonical`, `og:url`,
+`og:image`, sitemap og alle JSON-LD-blokker.
+
+### Den dagen kunden godkjenner
+
+1. `FORHANDSVISNING = False` i `bygg.py`
+2. `python3 bygg.py`
+3. Legg filene ut på `alnainvest.no` — se «Utlegging på kundens domene»
+4. Fjern DNS-oppføringen for `alnainvest.ubicu.cloud`, så forhåndsvisningen
+   ikke blir liggende åpen etter lansering
+
+---
+
+## Bygge
+
+```bash
+python3 bygg.py
+```
+
+Skriver `index.html`, de åtte undersidene, `404.html`, `sitemap.xml`,
+`robots.txt` og `site.webmanifest`. Tar under ett sekund. Krever Python 3 og
+Pillow (`pip install pillow`) — Pillow brukes til å lese bildemål så `srcset`
+og `width`/`height` blir riktige.
+
+### Hvorfor et byggesteg
+
+Ni sider deler samme toppfelt, mobilmeny og bunnfelt. Håndskrevet ville det
+betydd ni kopier av ~120 linjer som driver fra hverandre ved første endring.
+`bygg.py` holder dem identiske, og **all tekst på nettstedet ligger i den ene
+fila** — det er lettere å redigere enn å lete gjennom ni HTML-filer.
+
+Resultatet er ren statisk HTML. Ingenting av dette trengs for å *vise* siden;
+et webhotell med bare filservering holder.
+
+## Lokal visning
+
+Dev-serveren serverer fra en **lokal** kopi, ikke fra delingen — se
+`Oppdrag til Roar - dev-servere skal ikke servere fra Z.md` i `nettside-Roar/`
+for hvorfor.
+
+```bash
+rsync -a --delete --exclude='._*' --exclude='.DS_Store' ./ /private/tmp/claude-501/alnainvest-preview/
+```
+
+Deretter `alnainvest-lokal` i `.claude/launch.json` (port 8743).
+
+---
+
+## Filer
+
+```
+bygg.py                     all tekst, metabeskrivelser og strukturerte data
+css/stil.css                hele stilarket, med designtokens øverst
+js/side.js                  meny, innsig ved rulling, telleverk, skjema
+skjema.php                  kontaktskjemaet (PHP, kjører ikke på GitHub Pages)
+skjema-config.eksempel.php  mal for konfigurasjonen som ligger utenfor webroten
+fonter/                     Schibsted Grotesk + Instrument Serif, selvhostet
+merkevare/                  logo, favicon, delebilde
+bilder/                     foto, med webp-varianter i tre bredder
+CNAME                       holder på alnainvest.ubicu.cloud
+.nojekyll                   slår av Jekyll-behandling på GitHub Pages
+```
+
+**`CNAME` og `.nojekyll` er lette å slette i vanvare.** Forsvinner `CNAME`,
+faller siden tilbake til `ubicuas.github.io`. Forsvinner `.nojekyll`, kan
+GitHub droppe mapper og filer som begynner med understrek.
+
+---
+
+## Merkevare
+
+**Fargen er hentet fra den gamle logoen** — `#0066CB`, målt ut av
+`logo.jpg` fra 2020. Kunden ba om å beholde den, og hele paletten er bygget
+rundt den.
+
+| Rolle | Verdi |
+|---|---|
+| Merkevareblå | `#0066CB` |
+| Dyp blå (klikk/hover) | `#00509F` |
+| Lys blå (på mørk bunn) | `#4DA3FF` |
+| Blekk (tekst, mørke felt) | `#0D1420` |
+| Papir (bakgrunn) | `#FBFAF8` |
+
+De varme nøytralene er valgt bevisst: blå er en kald farge, og en varm
+off-white demper den slik at helheten ikke blir klinisk.
+
+### Ny logo
+
+Merket er en **«A» delt i to plan** — den leser både som forbokstaven i Alna og
+som en gavl med lys på den ene siden. Den erstatter den gamle blå boksen med
+hammer og skiftenøkkel.
+
+| Fil | Bruk |
+|---|---|
+| `merkevare/logo.svg` | vannrett logo, mørk tekst |
+| `merkevare/logo-hvit.svg` | vannrett logo, hvit tekst |
+| `merkevare/merke.svg` | merket alene |
+| `merkevare/favicon.svg` | hvitt merke på blå flate |
+
+I HTML-en er logoen **lagt inn direkte** (ikke som `<img>`), slik at fargene
+kan styres med CSS-variabler: `--logo-tekst`, `--logo-merke`, `--logo-plan` og
+`--logo-plan-op`. Det er det som gjør at logoen snur til hvit over heroen og
+tilbake til mørk når toppfeltet krymper.
+
+Ordmerket er **konvertert til baner**. Det er ikke levende tekst, så det ser
+likt ut uansett om fonten lastes eller ikke.
+
+### Typografi
+
+- **Instrument Serif** — overskrifter og display
+- **Schibsted Grotesk** — brødtekst og grensesnitt
+
+Begge er **selvhostet** i `fonter/`. Ingen kall til Google Fonts: raskere, og
+ingen tredjepart som får IP-adressen til besøkende.
+
+---
+
+## Søkemotorer og KI
+
+Dette er gjort på hver side:
+
+- Unik `<title>` og `<meta name="description">`
+- `canonical`, Open Graph og Twitter Card med delebilde i 1200×630
+- Brødsmuler i grensesnittet **og** som `BreadcrumbList`
+- `sitemap.xml` og `robots.txt`
+- Semantisk oppmerking, ett `<h1>` per side, alt-tekst på alle bilder
+- Bildene har `width`/`height` og `srcset`, så oppsettet ikke hopper under lasting
+
+**Strukturerte data (JSON-LD)** ligger på hver side:
+
+| Type | Hvor |
+|---|---|
+| `Organization` + `HomeAndConstructionBusiness` + `RealEstateAgent` | alle sider |
+| `WebSite` | alle sider |
+| `BreadcrumbList` | alle undersider |
+| `Service` med `OfferCatalog` | de tre tjenestesidene |
+| `FAQPage` | forsiden og tjenestesidene |
+| `ItemList` | prosjektsiden |
+| `ContactPage` | kontaktsiden |
+
+**KI-søkeroboter er eksplisitt tillatt** i `robots.txt` når siden er i drift:
+GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot,
+PerplexityBot, Google-Extended og Applebot-Extended. Spørsmål-og-svar-seksjonene
+er skrevet som hele setninger nettopp fordi det er den formen språkmodeller
+siterer best.
+
+### Opplysninger som er kontrollert, ikke antatt
+
+Stiftelsesår, organisasjonsnummer og adresse er hentet fra **Enhetsregisteret**
+21. august 2026, ikke fra den gamle nettsiden:
+
+- Stiftet **20. desember 1989** (gamle siden sa «over 20 års erfaring» — det er
+  underdrevet med femten år)
+- Registrert i Foretaksregisteret 22. februar 1990
+- Næringskode 68.200, utleie av egen eller leid fast eiendom
+
+---
+
+## Kontaktskjemaet
+
+`skjema.php` tar imot innsendingen og sender den videre på e-post. Spamvernet
+er lagdelt: honeypot, tidssperre, rate-limiting per IP, Cloudflare Turnstile
+verifisert på serversiden, og til slutt innholdsvalidering.
+
+**Før skjemaet virker i drift må tre ting på plass:**
+
+1. `skjema-config.php` kopiert til **ett nivå over webroten** på webhotellet,
+   med ekte verdier. Mal: `skjema-config.eksempel.php`.
+2. Turnstile-nøkkelpar fra Cloudflare. Den hemmelige nøkkelen i konfigurasjonen,
+   nettstedsnøkkelen inn der det står `TURNSTILE_SITEKEY` i `bygg.py`.
+3. En avsenderadresse på `alnainvest.no` (f.eks. `nettside@alnainvest.no`), ellers
+   ryker SPF og meldingene havner i søppelpost.
+
+**På forhåndsvisningen sender skjemaet ikke.** GitHub Pages kjører ikke PHP.
+Skjemaet sier fra om det selv i stedet for å late som innsendingen gikk bra.
+
+---
+
+## Hosting
+
+Forhåndsvisningen ligger på **GitHub Pages**, samme oppsett som
+`idebolig.ubicu.cloud` og `produce.ubicu.cloud`. Repoet er
+`UbicuAS/alnainvest-ny`; `main` er både kilde og det som serveres.
+
+**DNS ligger hos Domeneshop**, ikke hos GitHub — `ubicu.cloud` bruker
+navnetjenerne `ns1-3.hyp.net`. Underdomenet trenger én oppføring:
+
+```
+alnainvest    CNAME    ubicuas.github.io.
+```
+
+Kun den ene oppføringen skal røres. `ubicu.cloud` sine MX-, SPF- og
+DMARC-oppføringer er andre oppføringstyper og skal ikke endres.
+
+**En begrensning verdt å kjenne til:** GitHub Pages kan ikke sette egne
+HTTP-headere. Ingen CSP, ingen `X-Robots-Tag: noindex` på tjenernivå.
+Skjulingen for søkemotorer hviler derfor på metataggen og `robots.txt`, som
+begge følger `FORHANDSVISNING`-bryteren. Samme situasjon som de to andre
+forhåndsvisningene står i.
+
+## Utlegging på kundens domene
+
+Når kunden har godkjent: se skillen `statisk-side-pa-webhotell` for
+framgangsmåten — kartlegging av hostingen, generalprøve i undermappe, backup,
+filbytte og rullback på under et minutt, uten å røre DNS eller e-post.
+
+Det som skal legges ut er alt i denne mappa **unntatt** `bygg.py`, `README.md`,
+`CNAME`, `.nojekyll`, `.gitignore` og `skjema-config.eksempel.php`.

@@ -1,0 +1,14 @@
+{
+  "name": "Alna Invest AS",
+  "short_name": "Alna Invest",
+  "lang": "nb-NO",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fbfaf8",
+  "theme_color": "#0d1420",
+  "icons": [
+    { "src": "/merkevare/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/merkevare/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/merkevare/favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

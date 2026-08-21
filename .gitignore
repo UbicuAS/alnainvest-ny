@@ -1,0 +1,14 @@
+# Hemmeligheter skal aldri havne i repoet — den ekte konfigurasjonen
+# ligger utenfor webroten på webhotellet. Se skjema-config.eksempel.php.
+skjema-config.php
+skjema-logg/
+
+# macOS og Windows søppel
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
