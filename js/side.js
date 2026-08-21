@@ -95,52 +95,6 @@
     });
   }
 
-  /* --- Bildeforhåndsvisning i den redaksjonelle indeksen ----------------
-     Bildet følger musa over radene. Kun for ekte pekere — på berøring er
-     raden nok, og der er bildet allerede skjult i CSS. */
-  var finPeker = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-  if (!rolig && finPeker.matches) {
-    document.querySelectorAll('[data-indeks]').forEach(function (indeks) {
-      var rute = indeks.querySelector('.indeks__forhandsvis');
-      var bilde = rute && rute.querySelector('img');
-      if (!rute || !bilde) return;
-
-      var x = 0;
-      var y = 0;
-      var tegner = false;
-
-      var tegn = function () {
-        rute.style.translate = x + 'px ' + y + 'px';
-        tegner = false;
-      };
-
-      indeks.addEventListener('pointermove', function (e) {
-        var rad = e.target.closest('.indeks__rad');
-        if (!rad) return;
-
-        var boks = indeks.getBoundingClientRect();
-        x = e.clientX - boks.left;
-        y = e.clientY - boks.top;
-
-        if (!tegner) {
-          tegner = true;
-          window.requestAnimationFrame(tegn);
-        }
-
-        var kilde = rad.getAttribute('data-bilde');
-        if (kilde && bilde.getAttribute('src') !== kilde) {
-          bilde.setAttribute('src', kilde);
-        }
-        rute.classList.add('er-synlig');
-      });
-
-      indeks.addEventListener('pointerleave', function () {
-        rute.classList.remove('er-synlig');
-      });
-    });
-  }
-
   /* --- Vannrett galleri --------------------------------------------------- */
   document.querySelectorAll('[data-galleri]').forEach(function (galleri) {
     var styring = galleri.parentElement.querySelector('.galleristyring');

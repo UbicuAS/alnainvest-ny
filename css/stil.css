@@ -1043,7 +1043,7 @@ p:last-child {
 
 /* --- Redaksjonell indeks -------------------------------------------------
    Nummerert tabell med hårstreker. Brukes både til tjenestene og til
-   prosjektlista. På store skjermer følger en bildeforhåndsvisning musa. */
+   prosjektlista. Selve raden er innholdet — ingen bildeeffekt oppå. */
 .indeks {
   position: relative;
   border-top: 1px solid var(--linje);
@@ -1067,17 +1067,33 @@ p:last-child {
 .indeks__nr {
   grid-column: 1;
   grid-row: 1;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--messing);
+  font-variant-numeric: tabular-nums;
 }
 
 .indeks__pil {
   grid-column: 2;
   grid-row: 1;
   justify-self: end;
+  color: var(--svak);
+  transition: transform 420ms var(--ease), color var(--rask);
 }
 
 .indeks__navn {
   grid-column: 1 / -1;
   margin-block: 0.5rem 0.55rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-variation-settings: var(--var-display-liten);
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.022em;
+  color: var(--bein);
+  transition: color var(--rask);
 }
 
 .indeks__type {
@@ -1089,6 +1105,25 @@ p:last-child {
   justify-self: end;
 }
 
+.indeks__type,
+.indeks__sted {
+  font-size: 0.9375rem;
+  color: var(--dempet);
+}
+
+.indeks__rad:hover {
+  border-color: var(--linje-sterk);
+}
+
+.indeks__rad:hover .indeks__navn {
+  color: #fff;
+}
+
+.indeks__rad:hover .indeks__pil {
+  transform: translateX(6px);
+  color: var(--messing);
+}
+
 @media (min-width: 860px) {
   .indeks__rad {
     /* fem kolonner: nummer, navn, type, sted, pil */
@@ -1096,6 +1131,22 @@ p:last-child {
       4.5rem minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.8fr) 2rem;
     align-items: center;
     gap: 2rem;
+  }
+
+  /* Plasseringene over er mobiloppsettet. Uten denne nullstillingen blir de
+     stående og tvinger stablingen også her — raden så ut som mobilvarianten
+     midt på en bred skjerm. */
+  .indeks__nr,
+  .indeks__navn,
+  .indeks__type,
+  .indeks__sted,
+  .indeks__pil {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .indeks__navn {
+    margin-block: 0;
   }
 
   .indeks__sted,
@@ -1109,87 +1160,7 @@ p:last-child {
   }
 }
 
-.indeks__rad:hover {
-  border-color: var(--linje-sterk);
-}
-
-.indeks__nr {
-  font-family: var(--sans);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--messing);
-  font-variant-numeric: tabular-nums;
-}
-
-.indeks__navn {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-variation-settings: var(--var-display-liten);
-  font-size: clamp(1.75rem, 3.4vw, 3rem);
-  line-height: 1;
-  letter-spacing: -0.022em;
-  color: var(--bein);
-  transition: color var(--rask);
-}
-
-.indeks__rad:hover .indeks__navn {
-  color: #fff;
-}
-
-.indeks__type,
-.indeks__sted {
-  font-size: 0.9375rem;
-  color: var(--dempet);
-}
-
-.indeks__pil {
-  flex: none;
-  color: var(--svak);
-  transition: transform 420ms var(--ease), color var(--rask);
-}
-
-.indeks__rad:hover .indeks__pil {
-  transform: translateX(6px);
-  color: var(--messing);
-}
-
-/* Bildet som følger musa. Skjules helt på berøringsskjerm og for
-   tastaturbruk — der er raden i seg selv nok. */
-.indeks__forhandsvis {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 5;
-  width: 300px;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: var(--radius);
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.94);
-  transition: opacity 340ms var(--ease), transform 480ms var(--ease);
-  will-change: transform;
-}
-
-.indeks__forhandsvis.er-synlig {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-.indeks__forhandsvis img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-@media (hover: none), (pointer: coarse), (max-width: 859px) {
-  .indeks__forhandsvis {
-    display: none;
-  }
-}
-
-/* Bilde i selve raden, for mobil */
+/* Bilde i selve raden, kun på smale skjermer */
 .indeks__miniatyr {
   display: block;
   margin-top: 1.1rem;

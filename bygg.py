@@ -382,13 +382,7 @@ def indeks_rad(url, nr, navn, type_, sted, bildenavn, alt, mini=True):
             f'<span class="indeks__miniatyr">'
             f'{bilde(bildenavn, alt, "92vw")}</span>'
         )
-    # Ikke alle bilder har en 800-variant; kildene under 800 px fikk bare
-    # 1200 og 480. Vi peker på den bredeste som faktisk finnes.
-    forhaandsvis = f"/bilder/{bildenavn}-800.webp"
-    if not (ROT / f"bilder/{bildenavn}-800.webp").exists():
-        forhaandsvis = f"/bilder/{bildenavn}-1200.webp"
-
-    return f'''<a class="indeks__rad" href="{url}" data-bilde="{forhaandsvis}">
+    return f'''<a class="indeks__rad" href="{url}">
 <span class="indeks__nr">{nr}</span>
 <span class="indeks__navn">{navn}</span>
 <span class="indeks__type">{type_}</span>
@@ -735,8 +729,7 @@ def bygg_forside():
 <p class="ingress">De fleste eiendomsselskaper leier inn håndverkere. Vi har dem. Det gjør at vi kan si ja til en jobb uten mellomledd, og at vi svarer for resultatet selv.</p>
 </div>
 </div>
-<div class="indeks" data-indeks>{tjenesteindeks}
-<div class="indeks__forhandsvis" aria-hidden="true"><img src="" alt="" width="300" height="225"></div>
+<div class="indeks">{tjenesteindeks}
 </div>
 </div>
 </section>
@@ -771,8 +764,7 @@ def bygg_forside():
 <p class="ingress">Noen eier vi selv, noen har vi satt i stand for andre. Felles for dem alle er at de skal se bra ut lenge etter at stillaset er tatt ned.</p>
 </div>
 </div>
-<div class="indeks" data-indeks>{prosjektindeks}
-<div class="indeks__forhandsvis" aria-hidden="true"><img src="" alt="" width="300" height="225"></div>
+<div class="indeks">{prosjektindeks}
 </div>
 </div>
 </section>
