@@ -257,6 +257,13 @@ p:last-child {
   max-width: 46ch;
 }
 
+/* Overskrifter som avdekkes linjevis. `display: block` hører hjemme her og
+   ikke i bevegelsesreglene: uten den renner linjene sammen til ett ord for
+   alle som har slått av animasjoner — «hatt» + «hendene» blir «hatthendene». */
+.linje {
+  display: block;
+}
+
 /* Stikkord — messing, kraftig sperret, alltid små versaler */
 .stikkord {
   display: inline-flex;
@@ -2033,9 +2040,9 @@ body:has(.forhandsvisning) .bunn {
   }
 
   /* Linjevis avdekking av display-tekst. 110 %, ikke 100 % — 100 %
-     etterlater en hårfin flis av underlengdene, som leser som en feil. */
+     etterlater en hårfin flis av underlengdene, som leser som en feil.
+     Selve linjedelingen står utenfor denne mediespørringen — se over. */
   .linje {
-    display: block;
     overflow: hidden;
   }
 

@@ -366,7 +366,9 @@ def linjer(tekst):
     skjermlesere leser én sammenhengende overskrift.
     """
     biter = [b.strip() for b in tekst.split("|")]
-    return "".join(
+    # Mellomrommet mellom linjene er ikke pynt: uten det leser skjermlesere
+    # og utklippstavla «hatt» + «hendene» som «hatthendene».
+    return " ".join(
         f'<span class="linje"><span style="--i:{i}">{b}</span></span>'
         for i, b in enumerate(biter)
     )
@@ -814,8 +816,8 @@ def bygg_forside():
     side(
         "index.html",
         f"{FIRMA} — eiendomsutleie, malere og tømrere i Oslo",
-        "Alna Invest AS eier, vedlikeholder og leier ut eiendom i Oslo. Egne malere "
-        "og tømrere tar oppdrag for privatboliger, boligsameier og næringsbygg. "
+        "Eiendomsselskap i Oslo siden 1989, med egne malere og tømrere. Vi tar "
+        "oppdrag for private, sameier og næringsbygg. "
         f"Gratis befaring — ring {TLF_VIS}.",
         "/",
         innhold,
@@ -938,8 +940,8 @@ def bygg_eiendomsutleie():
         tittel=f"Eiendomsutleie i Oslo | {FIRMA}",
         h1="Eiendomsutleie i Oslo",
         beskrivelse=(
-            "Alna Invest AS eier og forvalter egne utleieboliger i Oslo. Ryddige "
-            "leieforhold, rask respons og vedlikehold utført av våre egne håndverkere. "
+            "Vi eier og forvalter egne utleieboliger i Oslo. Ryddige leieforhold, "
+            "rask respons og vedlikehold utført av egne håndverkere. "
             "Ta kontakt om ledige boliger."
         ),
         stikk="Vår hovedvirksomhet",
@@ -1011,12 +1013,12 @@ def bygg_malerarbeid():
 
     tjenesteside(
         mappe="malerarbeid",
-        tittel=f"Maler i Oslo — utvendig og innvendig malerarbeid | {FIRMA}",
+        tittel=f"Maler i Oslo — malerarbeid ute og inne | {FIRMA}",
         h1="Malerarbeid i Oslo",
         beskrivelse=(
-            "Erfarne malere i Oslo. Vi tar utvendig og innvendig malerarbeid, "
-            "tapetsering, reparasjoner og rehabilitering for privatboliger, "
-            "boligsameier og næringsbygg. Gratis og uforpliktende befaring."
+            "Erfarne malere i Oslo. Vi tar utvendig og innvendig maling, "
+            "tapetsering og rehabilitering for boliger, sameier og næringsbygg. "
+            "Gratis befaring."
         ),
         stikk="Malertjenester",
         banner_bilde="liljeveien-17b",
@@ -1079,9 +1081,9 @@ def bygg_tomrerarbeid():
         tittel=f"Tømrer i Oslo — nybygg og renovering | {FIRMA}",
         h1="Tømrerarbeid i Oslo",
         beskrivelse=(
-            "Tømrere i Oslo for nybygg, tilbygg og renovering av eksisterende bygg. "
-            "Vi tar hele jobben — fra befaring og tilbud til ferdig overlevert. "
-            "Gratis og uforpliktende befaring."
+            "Tømrere i Oslo for nybygg, tilbygg og renovering. Vi tar hele "
+            "jobben, fra befaring og skriftlig tilbud til ferdig overlevert. "
+            "Gratis befaring."
         ),
         stikk="Tømrertjenester",
         banner_bilde="tuengen-alle2",
@@ -1204,7 +1206,7 @@ def bygg_prosjekter():
 
     side(
         "prosjekter/index.html",
-        f"Prosjekter — bygg vi har rehabilitert i Oslo | {FIRMA}",
+        "Prosjekter i Oslo — bygg vi har satt i stand | Alna Invest",
         "Se prosjekter Alna Invest AS har utført og forvalter i Oslo: Tuengen Allé 18, "
         "Liljeveien 17, Venåsvegen 26A, Liljeveien 19 og Liljeveien 1 B–C.",
         "/prosjekter/",
@@ -1541,8 +1543,9 @@ def bygg_404():
     side(
         "404.html",
         f"Siden finnes ikke | {FIRMA}",
-        "Siden du leter etter finnes ikke. Gå til forsiden, eller ring "
-        f"{FIRMA} på {TLF_VIS}.",
+        "Siden du leter etter finnes ikke. Gå til forsiden for å se hva "
+        f"{FIRMA} gjør av maler-, tømrer- og utleiearbeid i Oslo — "
+        f"eller ring {TLF_VIS}.",
         "/404.html",
         innhold,
     )
