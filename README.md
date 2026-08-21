@@ -84,7 +84,7 @@ css/stil.css                hele stilarket, med designtokens øverst
 js/side.js                  meny, innsig ved rulling, telleverk, skjema
 skjema.php                  kontaktskjemaet (PHP, kjører ikke på GitHub Pages)
 skjema-config.eksempel.php  mal for konfigurasjonen som ligger utenfor webroten
-fonter/                     Schibsted Grotesk + Instrument Serif, selvhostet
+fonter/                     Fraunces + Schibsted Grotesk, selvhostet
 merkevare/                  logo, favicon, delebilde
 bilder/                     foto, med webp-varianter i tre bredder
 CNAME                       holder på alnainvest.ubicu.cloud
@@ -103,16 +103,48 @@ GitHub droppe mapper og filer som begynner med understrek.
 `logo.jpg` fra 2020. Kunden ba om å beholde den, og hele paletten er bygget
 rundt den.
 
-| Rolle | Verdi |
-|---|---|
-| Merkevareblå | `#0066CB` |
-| Dyp blå (klikk/hover) | `#00509F` |
-| Lys blå (på mørk bunn) | `#4DA3FF` |
-| Blekk (tekst, mørke felt) | `#0D1420` |
-| Papir (bakgrunn) | `#FBFAF8` |
+### Mørkt tema
 
-De varme nøytralene er valgt bevisst: blå er en kald farge, og en varm
-off-white demper den slik at helheten ikke blir klinisk.
+Siden er mørk fordi kunden ba om det, men flatelogikken er ikke bare et
+omvendt lyst tema. To ting er verdt å vite før noen «rydder opp» i dem:
+
+| Rolle | Verdi | Merk |
+|---|---|---|
+| Sidebunn | `#080C14` | ikke `#000` — svart gir ingen vei videre nedover |
+| Flate 1 | `#0E1826` | hentet fra logoens egen mørke tone |
+| Flate 2 | `#141F30` | brukes sparsomt: hover og innfelte felt |
+| Hårstrek | `rgba(255,255,255,.09)` | **det er denne som skiller flater** |
+| Tekst | `#E4E8EF` | aldri rent hvitt — det stråler mot mørk bunn |
+| Bein | `#EDE7DA` | varm off-white, kun til displaytypen |
+
+**Flate 2 er nesten ikke lysere enn flate 1, og det er med vilje.** Bygger man
+dybde med stadig lysere kort, ender en mørk nettside opp med å ligne et
+kontrollpanel. Separasjonen skal komme fra hårstreker.
+
+**Brødteksten står i vekt 380, ikke 400.** Lys tekst på mørk bunn stråler ut
+og leser tyngre enn den er. Går man opp i vekt — som er den vanlige refleksen
+— blir det verre, ikke bedre.
+
+### Fargebruk
+
+| Rolle | Verdi | Hvor |
+|---|---|---|
+| Merkevareblå | `#0066CB` | **kun som flate og i logoen** |
+| Blå tekst | `#5AA9FF` | lenker og blå tekst på mørk bunn |
+| Messing | `#C9A227` | stikkord, indeksnumre, haker, én knapp |
+| Messing lys | `#D8B54A` | hover og fokusring |
+
+⚠️ **`#0066CB` kan ikke bære tekst på mørk bunn.** Målt: 3,2:1 mot flate 1 —
+under kravet i WCAG AA. Derfor er den delt i to variabler. Bruker du `--blaa`
+som tekstfarge, ryker tilgjengeligheten.
+
+**Messing er komplementærfargen til blåen**, dempet nok til å lese som
+materiale framfor farge. Den er også den eneste av fargene som er lys nok til
+å fungere som fokusring mot nesten svart (9,9:1) — derfor er fokusringen
+messing og ikke blå. Det er en tilgjengelighetsavgjørelse, ikke en estetisk.
+
+**Dukker messing opp mer enn fire ganger på ett skjermbilde, har den sluttet
+å være en aksent.** Én messingknapp per skjermbilde.
 
 ### Ny logo
 
@@ -129,21 +161,85 @@ hammer og skiftenøkkel.
 
 I HTML-en er logoen **lagt inn direkte** (ikke som `<img>`), slik at fargene
 kan styres med CSS-variabler: `--logo-tekst`, `--logo-merke`, `--logo-plan` og
-`--logo-plan-op`. Det er det som gjør at logoen snur til hvit over heroen og
-tilbake til mørk når toppfeltet krymper.
+`--logo-plan-op`.
 
 Ordmerket er **konvertert til baner**. Det er ikke levende tekst, så det ser
 likt ut uansett om fonten lastes eller ikke.
 
 ### Typografi
 
-- **Instrument Serif** — overskrifter og display
-- **Schibsted Grotesk** — brødtekst og grensesnitt
+- **Fraunces** — overskrifter og display. Variabel, med aksene låst til
+  `SOFT 0` (skarpe hjørner) og `WONK 1` (de skrå terminalene som skiller den
+  fra en klassisk serif). Vekt og optisk størrelse er fortsatt variable, og
+  settes per størrelse med `--var-display` og `--var-display-liten`.
+- **Schibsted Grotesk** — brødtekst og grensesnitt. Norsk, ren, variabel.
 
-Begge er **selvhostet** i `fonter/`. Ingen kall til Google Fonts: raskere, og
-ingen tredjepart som får IP-adressen til besøkende.
+Begge er **selvhostet** i `fonter/`, subsatt og med bredde-/formaksene låst.
+Ingen kall til Google Fonts: raskere, og ingen tredjepart som får IP-adressen
+til besøkende. Til sammen 216 kB for fire filer.
 
----
+**Displaytypen har linjeavstand under 1** (0,90 for h1, 0,94 for h2) og negativ
+sporing. Det ene tallet gjør mest for at siden føles dyr framfor kompetent.
+
+**Norske sammensatte ord er lange.** «Eiendomsutleie» og «Tømrerarbeid» sprekker
+ut av mobilskjermen ved disse displaystørrelsene, så `hyphens: auto` og
+`overflow-wrap: break-word` står på h1 og h2. Skriver du nye overskrifter, hold
+dem korte — det er derfor heltetittelen er delt i tre linjer og ikke én lang.
+
+### Premiumgrepene, og hvorfor de er der
+
+| Grep | Hvor | Hvorfor akkurat slik |
+|---|---|---|
+| **Fastlåst bakgrunnsbilde** | `.fast` | `clip-path: inset(0)` på forelderen gjør at `position: fixed`-barn fester seg til den. `background-attachment: fixed` er ødelagt på iOS. |
+| **Overlappende panel** | `.overlapp` | Negativ toppmarg + `z-index`. Panelet sklir opp over det fastlåste bildet — det er dét som gir dybde. |
+| **Redaksjonell indeks** | `.indeks` | Nummerert tabell med hårstreker, og et bilde som følger musa. Informasjonsbærende, ikke dekor — derfor eldes den ikke som en effekt. |
+| **Linjevis avdekking** | `.linje` | 110 %, ikke 100 % — 100 % etterlater en hårfin flis av underlengdene som leser som en feil. Linjedelingen skjer i `bygg.py`, ikke i JavaScript, så teksten står ferdig brutt uten skript. |
+| **Kornstruktur** | `body::after` | Statisk SVG-støy på 4 %, `soft-light`. Animert korn ville malt om hele skjermen 60 ganger i sekundet uten at noen ser det. |
+| **Vannrett galleri** | `.galleri` | `scroll-snap`, ikke «pin and pan». Scroll-kapring ødelegger søk-i-side og tastaturnavigasjon. |
+| **Sideoverganger** | `@view-transition` | Rent additivt. Nettlesere uten støtte navigerer som før. |
+
+**All bevegelse ligger inne i `@media (prefers-reduced-motion: no-preference)`.**
+Grunntilstanden er ferdig og synlig. Det betyr at ingenting kan bli stående
+usynlig hos noen som har slått av animasjoner — den vanligste måten slike
+effekter ryker på.
+
+## Mobile first
+
+Siden er skrevet **mobilt først**: grunnreglene i stilarket er mobilreglene, og
+`@media (min-width: …)` legger til på større skjermer. Det er ikke bare en
+skrivemåte — det avgjør hva som skjer når en regel mangler. Faller en
+mediespørring bort, står mobilvarianten igjen, og den fungerer alltid.
+
+Faste krav som gjelder hele siden:
+
+| Krav | Verdi | Hvorfor |
+|---|---|---|
+| Trykkflater | **minst 46–48 px** | knapper, ringeknapp, hamburger og galleripiler skal treffes med tommelen uten å sikte |
+| Knapperad under 420 px | full bredde, stablet | en brutt knapperad ser tilfeldig ut og er vanskeligere å treffe |
+| Displaytype | `clamp()` med gulv i `rem` | overskriftene krymper ikke under lesbar størrelse på små skjermer |
+| Lange norske ord | `hyphens: auto` | «Eiendomsutleie» sprekker ellers ut av en 375 px skjerm |
+| Indeksradene | egen mobiloppstilling | nummer og pil på én linje, navnet under, bilde til slutt |
+| Bildeforhåndsvisning | skjult på berøring | den følger musa, og det finnes ingen mus |
+| Vannrett galleri | `scroll-snap` | fungerer med sveip, og har piler for dem som ikke sveiper |
+
+**Bildeforhåndsvisningen i indeksen er gated på `(hover: hover) and
+(pointer: fine)`**, ikke på skjermbredde. En berøringsskjerm på 1400 px finnes,
+og der skal effekten heller ikke kjøre.
+
+## Glassflatene
+
+Knapper, ringeknappen, galleripilene og merkelappene på prosjektbildene er
+**glass**: gjennomskinnelig flate, uskarphet bak, lys hårkant og en indre glans
+langs overkanten. Det er glansen — `inset 0 1px 0` — som gjør at flaten leser
+som glass framfor som en halvgjennomsiktig boks.
+
+⚠️ **`backdrop-filter` er dyrt å tegne.** Målinger på ekte enheter viser
+15–30 % lavere bildefrekvens når det brukes over store flater. Derfor ligger
+det kun på **små** flater: knapper, merkelapper og toppfeltet. Legg det aldri
+på en seksjon eller et kort.
+
+Lysstrøket som drar over knappen ved peking ligger inne i
+`prefers-reduced-motion: no-preference`.
 
 ## Søkemotorer og KI
 

@@ -387,16 +387,27 @@ p:last-child {
   z-index: 2;
 }
 
-/* --- Knapper ------------------------------------------------------------- */
+/* --- Knapper -------------------------------------------------------------
+   Glassflater: gjennomskinnelig bakgrunn, uskarphet bak, lys hårkant og en
+   indre glans langs overkanten. Det er glansen som gjør at flaten leser som
+   glass og ikke bare som en halvgjennomsiktig boks.
+
+   Uskarphet bak er kostbart å tegne. Derfor ligger det kun på knapper,
+   merkelapper og toppfeltet — små flater — aldri på store seksjoner. */
 .knapp {
-  --k-bg: var(--blaa);
-  --k-tekst: #fff;
-  --k-kant: var(--blaa);
+  --k-bg: rgba(255, 255, 255, 0.07);
+  --k-tekst: var(--tekst);
+  --k-kant: rgba(255, 255, 255, 0.18);
+  --k-glans: rgba(255, 255, 255, 0.16);
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.7rem;
-  padding: 1.05rem 1.9rem;
+  /* Minst 48 px høy: tommelen skal treffe uten å sikte */
+  min-height: 48px;
+  padding: 0.95rem 1.75rem;
   background: var(--k-bg);
   color: var(--k-tekst);
   border: 1px solid var(--k-kant);
@@ -406,17 +417,79 @@ p:last-child {
   letter-spacing: 0.005em;
   text-decoration: none;
   cursor: pointer;
+  overflow: hidden;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 0 var(--k-glans),
+    0 10px 26px -16px rgba(0, 0, 0, 0.9);
   transition: background-color var(--rask), border-color var(--rask),
-    color var(--rask), transform 320ms var(--ease);
+    color var(--rask), transform 320ms var(--ease),
+    box-shadow 320ms var(--ease);
+}
+
+/* Glansen langs overkanten */
+.knapp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0) 58%
+  );
+  pointer-events: none;
+}
+
+/* Lysstrøket som drar over flaten når man peker */
+.knapp::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 -60%;
+  width: 45%;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-16deg);
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .knapp:hover::after {
+    opacity: 1;
+    animation: glimt 760ms var(--ease) forwards;
+  }
+
+  @keyframes glimt {
+    from {
+      left: -60%;
+    }
+    to {
+      left: 130%;
+    }
+  }
 }
 
 .knapp:hover {
+  --k-bg: rgba(255, 255, 255, 0.13);
+  --k-kant: rgba(255, 255, 255, 0.3);
+  --k-tekst: #fff;
   transform: translateY(-2px);
-  --k-bg: var(--blaa-dyp);
-  --k-kant: var(--blaa-dyp);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 16px 34px -18px rgba(0, 0, 0, 0.95);
+}
+
+.knapp:active {
+  transform: translateY(0);
 }
 
 .knapp svg {
+  flex: none;
   transition: transform 320ms var(--ease);
 }
 
@@ -424,37 +497,69 @@ p:last-child {
   transform: translateX(4px);
 }
 
-/* Messingknappen. Én per skjermbilde — flere, og messingen slutter
-   å være en aksent. */
+/* Messingknappen — den ene hovedoppfordringen. Samme glassoppbygging,
+   men med farget flate under, så den fortsatt hører til familien.
+   Én per skjermbilde; flere, og messingen slutter å være en aksent. */
 .knapp--messing {
   --k-bg: var(--messing);
   --k-tekst: var(--bunn);
-  --k-kant: var(--messing);
+  --k-kant: rgba(255, 255, 255, 0.28);
+  --k-glans: rgba(255, 255, 255, 0.42);
   font-weight: 600;
+  box-shadow: inset 0 1px 0 var(--k-glans),
+    0 12px 30px -14px rgba(201, 162, 39, 0.55);
 }
 
 .knapp--messing:hover {
   --k-bg: var(--messing-lys);
-  --k-kant: var(--messing-lys);
+  --k-tekst: var(--bunn);
+  --k-kant: rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 18px 40px -16px rgba(201, 162, 39, 0.6);
 }
 
-.knapp--tom {
-  --k-bg: transparent;
-  --k-tekst: var(--tekst);
-  --k-kant: var(--linje-sterk);
-}
-
-.knapp--tom:hover {
-  --k-bg: rgba(255, 255, 255, 0.06);
-  --k-kant: var(--linje-sterk);
+/* Blåknappen — brukes der merkevaren skal fram framfor oppfordringen */
+.knapp--blaa {
+  --k-bg: var(--blaa);
   --k-tekst: #fff;
+  --k-kant: rgba(255, 255, 255, 0.26);
+  --k-glans: rgba(255, 255, 255, 0.3);
+}
+
+.knapp--blaa:hover {
+  --k-bg: #0a76e0;
+  --k-tekst: #fff;
+}
+
+/* .knapp--tom er nå grunntilstanden — beholdt så eldre markup ikke ryker */
+.knapp--tom {
+  --k-bg: rgba(255, 255, 255, 0.05);
 }
 
 .knapperad {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-top: 2.5rem;
+  gap: 0.8rem;
+  margin-top: 2.25rem;
+}
+
+/* På de smaleste skjermene skal knappene fylle bredden — de er da lettere
+   å treffe, og raden slutter å se tilfeldig brutt ut. */
+@media (max-width: 419px) {
+  .knapperad {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .knapperad .knapp {
+    width: 100%;
+  }
+}
+
+@media (min-width: 600px) {
+  .knapperad {
+    margin-top: 2.5rem;
+  }
 }
 
 /* Tekstlenke med pil */
@@ -462,15 +567,15 @@ p:last-child {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  min-height: 44px;
   font-size: 0.9375rem;
   font-weight: 550;
   color: var(--blaa-lys);
   text-decoration: none;
-  padding-bottom: 2px;
   background-image: linear-gradient(currentColor, currentColor);
   background-size: 0% 1px;
   background-repeat: no-repeat;
-  background-position: 0 100%;
+  background-position: 0 calc(100% - 0.7rem);
   transition: background-size 380ms var(--ease);
 }
 
@@ -628,10 +733,21 @@ p:last-child {
 
   .telefonlenke {
     justify-content: center;
-    width: 42px;
-    height: 42px;
-    border: 1px solid var(--linje-sterk);
+    /* 46 px: minste flate en tommel treffer trygt */
+    width: 46px;
+    height: 46px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 100px;
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .telefonlenke:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
   }
 }
 
@@ -646,8 +762,8 @@ p:last-child {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   background: none;
   border: 0;
@@ -1129,13 +1245,16 @@ p:last-child {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
-  background: none;
-  border: 1px solid var(--linje-sterk);
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 100px;
   color: var(--dempet);
   cursor: pointer;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
   transition: color var(--rask), border-color var(--rask),
     background-color var(--rask);
 }

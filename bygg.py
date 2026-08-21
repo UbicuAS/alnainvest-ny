@@ -947,10 +947,10 @@ def bygg_eiendomsutleie():
         banner_alt="Leilighetsbygg med svalganger i Venåsvegen 26A i Oslo, eid og driftet av Alna Invest AS",
         ingress=(
             "Vi eier boligene vi leier ut, og vi vedlikeholder dem selv. Det gir "
-            "leietakerne våre noe de fleste setter pris på: én å ringe, og noen som "
-            "faktisk kommer."
+            "leietakerne våre det de fleste savner hos en utleier: én å ringe, og "
+            "noen som faktisk kommer."
         ),
-        listetittel="En huseier som har håndverkerne i eget hus.",
+        listetittel="En huseier som har håndverkerne sine på laget.",
         brodtekst=[
             "Utleie av egen eiendom er kjernen i Alna Invest, og har vært det siden "
             f"selskapet ble stiftet i {STIFTET}. Vi kjøper bygg vi tror på, setter dem i "
@@ -1025,7 +1025,7 @@ def bygg_malerarbeid():
             "Vi tar alt av maleroppdrag — fra ett rom til hele fasaden, for private, "
             "sameier og næringsbygg. Kom med jobben, så kommer vi på befaring."
         ),
-        listetittel="Alt av maleroppdrag, inne og ute.",
+        listetittel="Fra ett rom til hele fasaden.",
         brodtekst=[
             "Malerteamet vårt er lite og fast. Det betyr at det er de samme folkene som "
             "kommer tilbake dag to, og at du slipper å forklare jobben på nytt hver "
@@ -1087,14 +1087,14 @@ def bygg_tomrerarbeid():
         banner_bilde="tuengen-alle2",
         banner_alt="Trevilla i Tuengen Allé 18 i Oslo med nye takarker og istandsatt panel",
         ingress=(
-            "Vi har tømrere som tar både nybygg og renovering av eksisterende bygg — "
-            "og som vet forskjellen på de to."
+            "Å bygge nytt er én ting. Å bygge videre på noe som allerede står, er "
+            "en annen — der må man lese bygget først. Vi gjør begge deler."
         ),
         listetittel="Nybygg og renovering, med respekt for det som står.",
         brodtekst=[
-            "Å bygge nytt er én ting. Å bygge videre på noe som allerede står, er en "
-            "annen — der må man lese bygget først. Vi har gjort begge deler i mange år, "
-            "på alt fra eneboliger til leilighetsbygg.",
+            "Vi har gjort begge deler i mange år, på alt fra eneboliger til "
+            "leilighetsbygg — og på våre egne bygg, der vi selv får regningen "
+            "hvis noe gjøres for raskt.",
             "I eldre hus er sjelden noe helt i lodd og vater. Vi tilpasser oss huset i "
             "stedet for å tvinge huset inn i standardmål, og det er som regel det som "
             "gjør at resultatet ser riktig ut når det er ferdig.",
