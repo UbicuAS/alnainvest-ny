@@ -707,7 +707,7 @@ def bygg_forside():
 </div>
 </section>
 
-<section class="boble">
+<section class="overlapp har-boble-under">
 <div class="ramme seksjon--tett">
 <div class="tallrad">
 <div class="tall sig"><span class="tall__verdi">{STIFTET}</span><span class="tall__tekst">Året selskapet ble stiftet, her i Oslo</span></div>
@@ -718,7 +718,7 @@ def bygg_forside():
 </div>
 </section>
 
-<section class="seksjon" id="tjenester">
+<section class="seksjon boble boble--bunn" id="tjenester">
 <div class="ramme">
 <div class="delt seksjonshode" style="max-width:none">
 <div class="sig">
@@ -753,7 +753,7 @@ def bygg_forside():
 </div>
 </section>
 
-<section class="seksjon flate-1 boble">
+<section class="seksjon flate-1">
 <div class="ramme">
 <div class="delt seksjonshode" style="max-width:none">
 <div class="sig">

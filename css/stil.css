@@ -105,6 +105,11 @@
   --luft: clamp(5rem, 11vw, 10rem);
   --radius: 2px;
 
+  /* Kuppelhøyden bor her fordi TO regler trenger den: selve kuppelen, og
+     klaringen i seksjonen foran. Står de hver for seg, driver de fra
+     hverandre og buen legger seg over teksten. */
+  --kuppel-h: clamp(4.5rem, 12vw, 15rem);
+
   /* Bevegelse */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-ut: cubic-bezier(0.19, 1, 0.22, 1);
@@ -371,6 +376,15 @@ p:last-child {
   margin-top: -1px;
 }
 
+/* Kuppelen stiger opp I seksjonen foran. Den seksjonen må derfor ha
+   klaring nederst, ellers legger buen seg over teksten — målt til 54 px
+   klaring mot 86 px kuppel før dette. Regnet ut FRA kuppelhøyden, ikke
+   gjettet, så de to ikke kan komme i utakt. Settes eksplisitt i markupen
+   framfor med `:has()`, så det ikke avhenger av nettleserstøtte. */
+.har-boble-under {
+  padding-bottom: calc(var(--kuppel-h) + 2.5rem);
+}
+
 .boble::before {
   content: '';
   position: absolute;
@@ -381,7 +395,7 @@ p:last-child {
      40 px stigning over synsfeltet. Ved 112 vw er stigningen nesten det
      dobbelte, og formen leser som en kuppel. */
   width: 112vw;
-  height: clamp(4.5rem, 12vw, 15rem);
+  height: var(--kuppel-h);
   margin-bottom: -1px;
   background: inherit;
   /* Hårstreken er ikke pynt. Paletten vår er gjennomgående mørk, så to
@@ -414,7 +428,10 @@ p:last-child {
     .boble::before {
       animation: boble-vokser linear both;
       animation-timeline: --boble-inn;
-      animation-range: entry 0% entry 62%;
+      /* Kortere strekning = raskere vekst. Målt: 62 % tok rundt 270 px
+         scroll og hang etter; 35 % gjør den ferdig på rundt 155 px, så
+         kuppelen møter deg i stedet for å slepe etter. */
+      animation-range: entry 0% entry 35%;
     }
 
     @keyframes boble-vokser {

@@ -234,9 +234,21 @@ Tidslinjen er definert på **seksjonen** (`view-timeline-name`), ikke på
 kuppelen. Kuppelen er skalert til null i starten, og et element uten høyde er
 et upålitelig grunnlag for `view()`.
 
-Boblen brukes to steder på forsiden, begge der en seksjon stiger opp over et
-fastlåst bakgrunnsbilde. Det er dét som gjør den til en overgang framfor en
-effekt — og grunnen til at den ikke bør brukes overalt.
+**Kuppelhøyden ligger i `--kuppel-h`, og det er med vilje.** To regler trenger
+den: selve kuppelen, og klaringen i seksjonen foran (`.har-boble-under`).
+Kuppelen stiger opp *i* seksjonen over, så uten klaring legger buen seg over
+teksten — målt til 54 px klaring mot 86 px kuppel før dette ble rettet. Står de
+to målene hver for seg, driver de fra hverandre ved neste justering.
+
+Klaringen settes med en klasse i markupen framfor med `:has()`, så den ikke
+avhenger av nettleserstøtte.
+
+Boblen brukes **ett** sted: der den nesten svarte «Dette gjør vi»-seksjonen
+stiger opp over det mørkeblå statistikkpanelet. Der er det en ekte
+fargeovergang, så kurven leser både på farge og hårstrek. Prøvd mot heltebildet
+først — den fungerte, men da hviler formen på hårstreken alene.
+
+Én kuppel er et grep. Flere blir en manér.
 
 **All bevegelse ligger inne i `@media (prefers-reduced-motion: no-preference)`.**
 Grunntilstanden er ferdig og synlig. Det betyr at ingenting kan bli stående
