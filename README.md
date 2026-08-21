@@ -203,6 +203,7 @@ dem korte — det er derfor heltetittelen er delt i tre linjer og ikke én lang.
 
 | Grep | Hvor | Hvorfor akkurat slik |
 |---|---|---|
+| **Boble** | `.boble` | En kuppel i seksjonens egen bakgrunnsfarge, plassert rett over den, som vokser med scrollen og dekker seksjonen foran. Drevet av `animation-timeline: view()` — ingen JavaScript. |
 | **Fastlåst bakgrunnsbilde** | `.fast` | `clip-path: inset(0)` på forelderen gjør at `position: fixed`-barn fester seg til den. `background-attachment: fixed` er ødelagt på iOS. |
 | **Overlappende panel** | `.overlapp` | Negativ toppmarg + `z-index`. Panelet sklir opp over det fastlåste bildet — det er dét som gir dybde. |
 | **Redaksjonell indeks** | `.indeks` | Nummerert tabell med hårstreker, og et bilde som følger musa. Informasjonsbærende, ikke dekor — derfor eldes den ikke som en effekt. |
@@ -210,6 +211,32 @@ dem korte — det er derfor heltetittelen er delt i tre linjer og ikke én lang.
 | **Kornstruktur** | `body::after` | Statisk SVG-støy på 4 %, `soft-light`. Animert korn ville malt om hele skjermen 60 ganger i sekundet uten at noen ser det. |
 | **Vannrett galleri** | `.galleri` | `scroll-snap`, ikke «pin and pan». Scroll-kapring ødelegger søk-i-side og tastaturnavigasjon. |
 | **Sideoverganger** | `@view-transition` | Rent additivt. Nettlesere uten støtte navigerer som før. |
+
+### Om boblen
+
+Tre ting er lette å rote til hvis noen justerer den senere:
+
+1. **Grunntilstanden er ferdig vokst.** Animasjonen ligger bak `@supports
+   (animation-timeline: view())`. Firefox støtter det ikke ennå, og der får
+   man en pen statisk kuppel framfor et hull i designet. Snur du dette — skjuler
+   som utgangspunkt og viser ved scroll — forsvinner overgangen helt i Firefox.
+
+2. **Bredden avgjør om formen leses.** Første forsøk var 190 vw mot 64 px
+   høyde; da ble buen så slak at den så ut som en rett strek — under 40 px
+   stigning over synsfeltet. 112 vw mot `clamp(4.5rem, 12vw, 15rem)` gir nesten
+   det dobbelte, og formen leser som en kuppel.
+
+3. **Hårstreken er ikke pynt.** Paletten er gjennomgående mørk, så to flater
+   som møtes har for lav kontrast til at kurven synes av seg selv. Den 1 px lyse
+   buen er dét som gjør formen synlig.
+
+Tidslinjen er definert på **seksjonen** (`view-timeline-name`), ikke på
+kuppelen. Kuppelen er skalert til null i starten, og et element uten høyde er
+et upålitelig grunnlag for `view()`.
+
+Boblen brukes to steder på forsiden, begge der en seksjon stiger opp over et
+fastlåst bakgrunnsbilde. Det er dét som gjør den til en overgang framfor en
+effekt — og grunnen til at den ikke bør brukes overalt.
 
 **All bevegelse ligger inne i `@media (prefers-reduced-motion: no-preference)`.**
 Grunntilstanden er ferdig og synlig. Det betyr at ingenting kan bli stående

@@ -352,6 +352,82 @@ p:last-child {
   border-top: 1px solid var(--linje-sterk);
 }
 
+/* --- Boble: seksjonen vokser opp og dekker den foran ----------------------
+   En kuppel i seksjonens egen bakgrunnsfarge, plassert RETT OVER den, som
+   vokser når seksjonen rulles inn. Det er ikke pynt oppå innholdet — det er
+   selve overgangen mellom to bakgrunnsfarger, og derfor eldes den ikke som
+   en effekt.
+
+   Grunntilstanden er FERDIG VOKST. Alt som animerer ligger bak
+   `@supports` og `prefers-reduced-motion`, slik at en nettleser uten
+   støtte — eller en bruker som har slått av bevegelse — får en pen,
+   statisk kuppel framfor et hull i designet. */
+.boble {
+  position: relative;
+  z-index: 3;
+  background: var(--flate-1);
+  /* Én piksel opp, ellers kan en subpikselrest av seksjonen bak lyse
+     gjennom i skjøten på skjermer med brøkdels-skalering. */
+  margin-top: -1px;
+}
+
+.boble::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  /* Bare litt bredere enn skjermen. Går den for bred, blir buen så slak at
+     den leser som en rett strek — målt: 190 vw mot 64 px høyde ga under
+     40 px stigning over synsfeltet. Ved 112 vw er stigningen nesten det
+     dobbelte, og formen leser som en kuppel. */
+  width: 112vw;
+  height: clamp(4.5rem, 12vw, 15rem);
+  margin-bottom: -1px;
+  background: inherit;
+  /* Hårstreken er ikke pynt. Paletten vår er gjennomgående mørk, så to
+     flater som møtes har for lav kontrast til at kurven leser av seg selv.
+     Den 1 px lyse buen er dét som gjør formen synlig — samme virkemiddel
+     som skiller alle andre flater på siden. */
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  transform: translateX(-50%) scaleY(var(--vokst, 1));
+  transform-origin: bottom center;
+  pointer-events: none;
+}
+
+/* Variant for de lyse/mørke vekslingene ellers på siden */
+.boble--bunn {
+  background: var(--bunn);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Tidslinjen defineres på SEKSJONEN, ikke på kuppelen. Kuppelen er
+       skalert til null i starten, og et element uten høyde er et upålitelig
+       grunnlag for view(). */
+    .boble {
+      view-timeline-name: --boble-inn;
+      view-timeline-axis: block;
+    }
+
+    .boble::before {
+      animation: boble-vokser linear both;
+      animation-timeline: --boble-inn;
+      animation-range: entry 0% entry 62%;
+    }
+
+    @keyframes boble-vokser {
+      from {
+        transform: translateX(-50%) scaleY(0);
+      }
+      to {
+        transform: translateX(-50%) scaleY(1);
+      }
+    }
+  }
+}
+
 /* --- Fastlåst bakgrunnsbilde --------------------------------------------
    clip-path på forelderen gjør at position:fixed-barn fester seg til
    DEN i stedet for til vindusruta. Det gir «bakgrunnen henger igjen»
