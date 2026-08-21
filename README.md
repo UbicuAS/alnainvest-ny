@@ -370,6 +370,21 @@ alnainvest    CNAME    ubicuas.github.io.
 Kun den ene oppføringen skal røres. `ubicu.cloud` sine MX-, SPF- og
 DMARC-oppføringer er andre oppføringstyper og skal ikke endres.
 
+**Sertifikatet måtte dyttes i gang.** GitHub bestilte det aldri av seg selv —
+det sto som «ikke bestilt» i over tre timer etter at DNS slo gjennom, og
+`https_enforced` svarte «The certificate does not exist yet». DNS var riktig og
+ingen CAA-oppføring blokkerte. Det som løste det, var å **fjerne egendomenet og
+sette det inn igjen**:
+
+```bash
+echo '{"cname":null}' | gh api -X PUT repos/UbicuAS/alnainvest-ny/pages --input -
+echo '{"cname":"alnainvest.ubicu.cloud"}' | gh api -X PUT repos/UbicuAS/alnainvest-ny/pages --input -
+gh api -X PUT repos/UbicuAS/alnainvest-ny/pages -F "https_enforced=true"
+```
+
+Sertifikatet ble godkjent i løpet av sekunder etterpå. Verdt å huske neste gang
+et `ubicu.cloud`-underdomene settes opp.
+
 **En begrensning verdt å kjenne til:** GitHub Pages kan ikke sette egne
 HTTP-headere. Ingen CSP, ingen `X-Robots-Tag: noindex` på tjenernivå.
 Skjulingen for søkemotorer hviler derfor på metataggen og `robots.txt`, som
