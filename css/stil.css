@@ -2010,16 +2010,27 @@ body:has(.forhandsvisning) .bunn {
     transition: none;
   }
 
-  /* Linjevis avdekking av display-tekst. 110 %, ikke 100 % — 100 %
-     etterlater en hårfin flis av underlengdene, som leser som en feil.
+  /* Linjevis avdekking av display-tekst.
+
+     Maskeboksen MÅ være høyere enn linjeboksen. Displaytypen har
+     linjeavstand under 1 (0,90 for h1), så linjeboksen er kortere enn
+     glyfene — målt: 109 px boks mot 150 px glyfer. Uten utvidelsen under
+     kutter `overflow: hidden` underlengdene på g, j, p og y.
+
+     `margin-bottom` tar igjen `padding-bottom`, så linjeavstanden er
+     uendret. Og forskyvningen må da være større enn boks + luft, ellers
+     titter toppen av teksten fram før den er avdekket — derfor
+     `100% + 0.35em` mot en luft på 0,2em, ikke et rundt prosenttall.
      Selve linjedelingen står utenfor denne mediespørringen — se over. */
   .linje {
     overflow: hidden;
+    padding-bottom: 0.2em;
+    margin-bottom: -0.2em;
   }
 
   .linje > span {
     display: block;
-    transform: translateY(110%);
+    transform: translateY(calc(100% + 0.35em));
     transition: transform 900ms var(--ease-ut);
     transition-delay: calc(var(--i, 0) * 90ms);
   }
