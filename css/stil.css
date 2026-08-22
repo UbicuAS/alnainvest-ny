@@ -108,7 +108,7 @@
   /* Kuppelhøyden bor her fordi TO regler trenger den: selve kuppelen, og
      klaringen i seksjonen foran. Står de hver for seg, driver de fra
      hverandre og buen legger seg over teksten. */
-  --kuppel-h: clamp(4.5rem, 12vw, 15rem);
+  --kuppel-h: clamp(6rem, 20vw, 21rem);
 
   /* Bevegelse */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -390,11 +390,17 @@ p:last-child {
   position: absolute;
   left: 50%;
   bottom: 100%;
-  /* Bare litt bredere enn skjermen. Går den for bred, blir buen så slak at
-     den leser som en rett strek — målt: 190 vw mot 64 px høyde ga under
-     40 px stigning over synsfeltet. Ved 112 vw er stigningen nesten det
-     dobbelte, og formen leser som en kuppel. */
-  width: 112vw;
+  /* Bredden avgjør hvor mye buen faktisk stiger over synsfeltet, og det er
+     dét som avgjør om den leser som en kuppel eller som en strek. Målt
+     stigning over synsfeltet:
+
+         190vw / 4vw   under 40 px  — leste som en rett strek
+         112vw / 12vw    40–95 px   — synlig, men så statisk ut
+         104vw / 20vw   70–209 px   — kuppel, som referansen
+
+     Kantene skal så vidt ligge utenfor skjermen: mye bredere, og man ser
+     bare den flate midten av ellipsen. */
+  width: 104vw;
   height: var(--kuppel-h);
   margin-bottom: -1px;
   background: inherit;
@@ -428,10 +434,14 @@ p:last-child {
     .boble::before {
       animation: boble-vokser linear both;
       animation-timeline: --boble-inn;
-      /* Kortere strekning = raskere vekst. Målt: 62 % tok rundt 270 px
-         scroll og hang etter; 35 % gjør den ferdig på rundt 155 px, så
-         kuppelen møter deg i stedet for å slepe etter. */
-      animation-range: entry 0% entry 35%;
+      /* Kort strekning = rask vekst. Målt scroll fra flat til ferdig:
+         62 % ≈ 270 px, 35 % ≈ 155 px, 25 % ≈ 110 px.
+
+         Starten er flyttet til 5 % med vilje. Begynner veksten i det
+         seksjonen så vidt titter fram nederst, er kuppelen ferdig før man
+         rekker å se på den — og da leser den som en statisk form framfor
+         en bevegelse. */
+      animation-range: entry 5% entry 25%;
     }
 
     @keyframes boble-vokser {
