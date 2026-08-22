@@ -113,14 +113,15 @@
      --boble-h bor her fordi TO regler trenger den: boblen selv, og
      klaringen i seksjonen foran. Står de hver for seg, driver de fra
      hverandre og buen legger seg over teksten. */
-  --boble-d: min(72vw, 920px);
-  /* Stigningen er bundet til BÅDE skjermhøyden og diameteren. En sirkel kan
-     ikke stikke høyere opp enn sin egen diameter, og skal den fortsatt lese
-     som en form ute på siden, kan den ikke være bredere enn skjermen.
-     På en høy, smal telefon kan man derfor ikke få både «halve skjermen» og
-     «ute på siden» — der vinner det siste. */
+  /* Målt på referansen (more-effect-104448.framer.app): sirkelen er 60 % av
+     skjermbredden og ligger flush mot venstre kant, ikke delvis utenfor. */
+  --boble-d: min(60vw, 880px);
+  --boble-x: clamp(4px, 0.5vw, 8px);
+  /* Hvor langt den stiger opp i seksjonen. Bundet til BÅDE skjermhøyden og
+     diameteren: er stigningen større enn diameteren, kommer sirkelens
+     underkant innenfor seksjonen og formen leser som en svevende ball
+     framfor noe som stiger opp nedenfra. */
   --boble-h: min(46vh, calc(var(--boble-d) * 0.9));
-  --boble-x: -8vw;
 
   /* Bevegelse */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -369,129 +370,144 @@ p:last-child {
   border-top: 1px solid var(--linje-sterk);
 }
 
-/* --- Boble: seksjonen vokser opp og dekker den foran ----------------------
-   En SIRKEL i seksjonens egen bakgrunnsfarge, plassert ut mot venstre og
-   litt over seksjonskanten, som vokser når seksjonen rulles inn.
+/* --- Boble: neste seksjons farge stiger opp i denne ----------------------
+   Sirkelen ligger INNE i seksjonen som skal dekkes, ikke i den som stiger
+   opp. Verten har `overflow: clip`, så alt under seksjonskanten skjules av
+   seg selv — ingen `clip-path` å holde i synk. Sirkelen har fargen til
+   seksjonen UNDER, så den leser som at den neste flaten vokser opp.
 
-   Merk at det er en sirkel og ikke en bue over hele bredden. En kuppel som
-   spenner hele skjermen leser som en horisont; en sirkel ute på siden leser
-   som en form som stiger opp bak innholdet — og det er dét referansen gjør.
-   Målt: apeks ligger 24–29 % inn fra venstre, og buen dekker 50–67 % av
-   skjermen.
+   Mekanismen er målt på referansen Marius sendte
+   (more-effect-104448.framer.app): 867 px sirkel i en 750 px høy seksjon
+   med `overflow: clip`, `left: 6px`, og fargen til neste seksjon.
 
-   Grunntilstanden er FERDIG VOKST. Alt som animerer ligger bak `@supports`
+   Grunntilstanden er FERDIG STEGET. Alt som animerer ligger bak `@supports`
    og `prefers-reduced-motion`, slik at en nettleser uten støtte — eller en
    bruker som har slått av bevegelse — får en pen, statisk form framfor et
    hull i designet. */
-.boble {
+.boble-vert {
   position: relative;
-  z-index: 3;
-  background: var(--flate-1);
-  /* Én piksel opp, ellers kan en subpikselrest av seksjonen bak lyse
-     gjennom i skjøten på skjermer med brøkdels-skalering. */
-  margin-top: -1px;
+  overflow: clip;
+  /* Sirkelen stiger opp I seksjonen. Uten klaring nederst legger den seg
+     over teksten. Regnet ut FRA stigningen, ikke gjettet, så de to ikke kan
+     komme i utakt. */
+  padding-bottom: calc(var(--boble-h) + 2.5rem);
 }
 
-/* ::before er fyllet, ::after er hårstreken langs buen. Begge klippes til
-   BARE den delen som stikker opp over seksjonskanten. Uten klippingen ville
-   hårstreken tegnet en full sirkel, også nede inni seksjonen der den ikke
-   skal synes. */
-.boble::before,
-.boble::after {
+/* ::before er fyllet, ::after er hårstreken langs kanten. Begge klippes av
+   verten, så de trenger ingen egen maske. */
+.boble-vert::before,
+.boble-vert::after {
   content: '';
   position: absolute;
-  top: calc(-1 * var(--boble-h));
   left: var(--boble-x);
+  /* Hviletilstand: toppen ligger --boble-h over seksjonens underkant. */
+  top: calc(100% - var(--boble-h));
   width: var(--boble-d);
   aspect-ratio: 1;
   border-radius: 50%;
-  clip-path: inset(0 0 calc(100% - var(--boble-h)) 0);
-  /* Origo ligger PÅ klippelinja, så scaleY(0) kollapser formen ned i
-     seksjonskanten framfor å krympe mot sin egen midte. */
-  transform-origin: 50% var(--boble-h);
-  transform: scaleY(var(--vokst, 1));
   pointer-events: none;
 }
 
-.boble::before {
-  background: inherit;
+.boble-vert::before {
+  /* Fargen alene kan ikke bære formen her. Målt: referansen har 11,2:1
+     mellom sirkel og vert (kremhvit mot mørk grønn); vår palett gir 1,1:1.
+     Derfor et svakt lysfall langs overkanten, som om kurven fanger lys —
+     det er dette, sammen med hårstreken, som gjør formen synlig uten å
+     bryte med det mørke temaet. Nederst er den ren --bunn, så skjøten mot
+     seksjonen under er sømløs. */
+  background: radial-gradient(
+      circle at 50% 0,
+      rgba(255, 255, 255, 0.075),
+      rgba(255, 255, 255, 0) 58%
+    ),
+    var(--bunn);
 }
 
-/* Hårstreken er ikke pynt. Paletten vår er gjennomgående mørk, så to flater
-   som møtes har for lav kontrast til at kurven leser av seg selv. */
-.boble::after {
-  border: 1px solid rgba(255, 255, 255, 0.22);
+/* Målepunktet for tidslinjen: ligger på seksjonens underkant, er 1 px høy
+   og har ingen visuell rolle. */
+.boble-maal {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  pointer-events: none;
 }
 
-/* Variant for de lyse/mørke vekslingene ellers på siden */
-.boble--bunn {
-  background: var(--bunn);
-}
-
-/* Boblen stiger opp I seksjonen foran. Den seksjonen må derfor ha klaring
-   nederst, ellers legger buen seg over teksten — målt til 54 px klaring mot
-   86 px boble før dette ble rettet. Regnet ut FRA høyden, ikke gjettet, så
-   de to ikke kan komme i utakt. Settes eksplisitt i markupen framfor med
-   `:has()`, så det ikke avhenger av nettleserstøtte. */
-.har-boble-under {
-  padding-bottom: calc(var(--boble-h) + 2.5rem);
+/* Hårstreken er ikke pynt. Referansen klarer seg uten fordi den har kremhvit
+   mot mørk grønn; vår palett er gjennomgående mørk, og uten streken har de to
+   flatene for lav kontrast til at kurven leser. */
+.boble-vert::after {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  /* Skyggen faller UTOVER, altså opp i verten, og mørkner flaten rett over
+     buen. Det øker forskjellen på de to sidene av kanten uten å endre noen
+     av fargene. */
+  box-shadow: 0 -8px 44px -6px rgba(0, 0, 0, 0.8);
 }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* Tidslinjen defineres på SEKSJONEN, ikke på boblen. Boblen er skalert
-       til null i starten, og et element uten høyde er et upålitelig
-       grunnlag for view(). */
-    .boble {
+    /* Tidslinjen er forankret i en 1 px høy markør PÅ seksjonskanten, ikke
+       på seksjonen selv.
+
+       Legger man den på seksjonen, avhenger `entry` og `exit` av forholdet
+       mellom seksjonshøyde og vindushøyde — og her er de nesten like (887 mot
+       900 px), så områdene overlapper og animasjonen var ferdig før
+       overgangen i det hele tatt kom til syne. Med en markør uten høyde er
+       `cover` nøyaktig vindushøyden, uansett hvor høy seksjonen er.
+
+       `timeline-scope` trengs fordi markøren er et BARN av verten: uten den
+       ser ikke pseudoelementene navnet. Mangler nettleseren `timeline-scope`,
+       finner den ikke tidslinjen, animasjonen kjører ikke, og grunntilstanden
+       står igjen — som er den ferdige formen. */
+    .boble-vert {
+      timeline-scope: --boble-inn;
+    }
+
+    .boble-maal {
       view-timeline-name: --boble-inn;
       view-timeline-axis: block;
     }
 
-    .boble::before,
-    .boble::after {
-      animation: boble-vokser linear both;
+    .boble-vert::before,
+    .boble-vert::after {
+      animation: boble-stiger linear both;
       animation-timeline: --boble-inn;
-      /* Strekningen avgjør om bevegelsen leses. Målt scroll fra flat til
-         ferdig: 25 % ≈ 110 px var over før man rakk å se den og føltes som
-         om den stoppet; 55 % ≈ 205 px ble i overkant rolig. 40 % ≈ 150 px
-         — og siden boblen nå reiser nesten tre ganger så langt, er
-         bevegelsen tydeligere selv på kortere strekning. */
-      animation-range: entry 5% entry 40%;
+      /* Med en markør uten høyde er `cover 0 %` når kanten kommer til syne
+         nederst, og `cover 100 %` når den forsvinner ut på toppen. Sirkelen
+         stiger altså mens overgangen beveger seg fra 92 % til 52 % ned på
+         skjermen — der man faktisk ser på. */
+      animation-range: cover 8% cover 48%;
     }
 
-    @keyframes boble-vokser {
+    /* Starter nede ved seksjonskanten — altså akkurat utenfor det verten
+       viser — og stiger opp til hviletilstanden. */
+    @keyframes boble-stiger {
       from {
-        transform: scaleY(0);
+        transform: translateY(var(--boble-h));
       }
       to {
-        transform: scaleY(1);
+        transform: none;
       }
     }
   }
 }
 
-/* Boblen vises KUN på skjermer fra 1080 px og opp — altså ikke på mobil og
-   ikke på nettbrett.
+/* Boblen vises KUN fra 1080 px og opp — ikke på mobil, ikke på nettbrett.
+   En sirkel på 60 % av bredden blir på en smal skjerm en bue over hele
+   bredden, altså ikke formen vi er ute etter. Da er en ren kant bedre enn en
+   halvgod form. 1080 og ikke 1000 som resten av bruddene: et nettbrett i
+   høydeformat er inntil 1024 px bredt.
 
-   En sirkel som skal ligge ute på siden kan ikke samtidig være høy nok til
-   å bety noe på en smal skjerm — den ender som en bue over hele bredden,
-   altså ikke formen vi er ute etter. Da er en ren kant bedre enn en halvgod
-   form.
-
-   1080 px, ikke 1000 px som resten av bruddene: et nettbrett i høydeformat
-   er inntil 1024 px bredt, og med 1000 ville iPad Pro fått boblen likevel.
-
-   Klaringen i seksjonen foran fjernes samtidig: den finnes utelukkende for
-   å gi boblen plass, og uten boble ville den stått igjen som et tomrom på
-   et par hundre piksler. */
+   Klaringen fjernes samtidig — den finnes utelukkende for å gi sirkelen
+   plass, og uten sirkel ville den stått igjen som et tomrom. */
 @media (max-width: 1079px) {
-  .boble::before,
-  .boble::after {
+  .boble-vert::before,
+  .boble-vert::after {
     display: none;
   }
 
-  .har-boble-under {
+  .boble-vert {
     padding-bottom: 0;
+    overflow: visible;
   }
 }
 

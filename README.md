@@ -214,62 +214,50 @@ dem korte — det er derfor heltetittelen er delt i tre linjer og ikke én lang.
 
 ### Om boblen
 
-Det er en **sirkel plassert ut mot venstre**, ikke en bue over hele bredden.
-Forskjellen er ikke kosmetisk: en kuppel som spenner hele skjermen leser som en
-horisont, mens en sirkel ute på siden leser som en form som stiger opp bak
-innholdet. Målt mot referansen ligger apeks 24–29 % inn fra venstre, og buen
-dekker 50–67 % av skjermen.
+**Mekanismen er målt på referansen Marius sendte**
+(`more-effect-104448.framer.app`), ikke gjettet: en 867 px sirkel inne i en
+750 px høy seksjon med `overflow: clip`, `left: 6px`, og fargen til **neste**
+seksjon.
+
+Det avgjørende er at sirkelen ligger inne i seksjonen som skal **dekkes**, ikke
+i den som stiger opp. Verten klipper alt utenfor seg selv, så det trengs ingen
+`clip-path` å holde i synk — og fordi sirkelen har fargen til flaten under,
+leser den som at den neste seksjonen vokser opp nedenfra.
 
 Fire ting er lette å rote til hvis noen justerer den senere:
 
-1. **Grunntilstanden er ferdig vokst.** Animasjonen ligger bak `@supports
+1. **Grunntilstanden er ferdig steget.** Animasjonen ligger bak `@supports
    (animation-timeline: view())`. Firefox støtter det ikke ennå, og der får
-   man en pen statisk form framfor et hull i designet. Snur du dette — skjuler
-   som utgangspunkt og viser ved scroll — forsvinner overgangen helt i Firefox.
+   man en pen statisk form framfor et hull i designet.
 
-2. **Begge pseudoelementene klippes til bare det som stikker opp.**
-   `::before` er fyllet, `::after` er hårstreken. Uten `clip-path` ville
-   hårstreken tegnet en hel sirkel, også nede inni seksjonen der den ikke skal
-   synes.
+2. **Tidslinjen er forankret i en 1 px markør på seksjonskanten**
+   (`.boble-maal`), ikke på seksjonen selv. Legger man den på seksjonen,
+   avhenger `entry`/`exit` av forholdet mellom seksjonshøyde og vindushøyde —
+   her er de nesten like (887 mot 900 px), områdene overlapper, og
+   animasjonen var ferdig før overgangen kom til syne. Med en markør uten
+   høyde er `cover` nøyaktig vindushøyden, uansett.
 
-3. **Origo for skaleringen ligger PÅ klippelinja**, ikke i formens midte. Da
-   kollapser `scaleY(0)` ned i seksjonskanten framfor å krympe mot sitt eget
-   sentrum.
+3. **`timeline-scope` trengs** fordi markøren er et *barn* av verten; uten den
+   ser ikke pseudoelementene navnet.
 
-4. **Hårstreken er ikke pynt.** Paletten er gjennomgående mørk, så to flater
-   som møtes har for lav kontrast til at kurven synes av seg selv.
+4. **Stigningen må være mindre enn diameteren.** Er den større, kommer
+   sirkelens underkant innenfor seksjonen og formen leser som en svevende ball
+   framfor noe som stiger opp nedenfra.
 
-**Målene henger sammen.** `--boble-d` (diameter), `--boble-h` (hvor høyt den
-stikker opp) og `--boble-x` (hvor langt til venstre). `--boble-h` brukes både
-av boblen og av klaringen i seksjonen foran (`.har-boble-under`) — boblen
-stiger opp *i* seksjonen over, så uten klaring legger buen seg over teksten.
-Målt til 54 px klaring mot 86 px boble før dette ble rettet.
+⚠️ **Fargen alene kan ikke bære formen her.** Målt kontrast mellom sirkel og
+vert: **referansen 11,2:1** (kremhvit mot mørk grønn), **vår 1,1:1**. Vår
+palett er gjennomgående mørk, og den forskjellen finnes ikke. Derfor bæres
+formen av tre ting sammen: en 1 px hårstrek, et svakt lysfall langs sirkelens
+overkant, og en skygge som faller utover og mørkner flaten rett over buen.
+Fjerner du dem, forsvinner formen — de er ikke pynt.
 
-**Stigningen er bundet til både skjermhøyden og diameteren:**
-`min(46vh, calc(var(--boble-d) * 0.9))`. En sirkel kan ikke stikke høyere opp
-enn sin egen diameter, og skal den fortsatt lese som en form ute på siden, kan
-den ikke være bredere enn skjermen. Målt på 1440×900: stiger 46 % av
-skjermhøyden og dekker 64 % av bredden, med apeks 24 % inn fra venstre.
+⚠️ **Boblen vises kun fra 1080 px og opp** — ikke på mobil, ikke på nettbrett.
+En sirkel på 60 % av bredden blir på en smal skjerm en bue over hele bredden,
+altså feil form. 1080 og ikke 1000 som resten av bruddene: et nettbrett i
+høydeformat er inntil 1024 px bredt. **Klaringen nullstilles i samme
+mediespørring** — den finnes bare for å gi sirkelen plass.
 
-⚠️ **Boblen vises kun fra 1080 px og opp** — altså ikke på mobil og ikke på
-nettbrett. På en smal skjerm kan den ikke være både «halve skjermen» og «ute
-på siden»; den ender som en bue over hele bredden, altså ikke formen vi er ute
-etter. Der er en ren kant bedre enn en halvgod form.
-
-**1080 px, ikke 1000 px som resten av bruddene.** Et nettbrett i høydeformat er
-inntil 1024 px bredt, så med 1000 ville iPad Pro fått boblen likevel.
-
-**Klaringen (`.har-boble-under`) nullstilles i samme mediespørring** — den
-finnes utelukkende for å gi boblen plass, og uten boble ville den stått igjen
-som et tomrom på et par hundre piksler.
-
-**Strekningen avgjør om bevegelsen leses.** Målt scroll fra flat til ferdig:
-25 % ≈ 110 px var over før man rakk å se den og føltes som om den stoppet.
-55 % ≈ 205 px lar boblen stige gjennom hele det overgangen er synlig.
-
-Boblen brukes **ett** sted: der den nesten svarte «Dette gjør vi»-seksjonen
-stiger opp over det mørkeblå statistikkpanelet. Én boble er et grep. Flere blir
-en manér.
+Boblen brukes **ett** sted. Én er et grep; flere blir en manér.
 
 **All bevegelse ligger inne i `@media (prefers-reduced-motion: no-preference)`.**
 Grunntilstanden er ferdig og synlig. Det betyr at ingenting kan bli stående
