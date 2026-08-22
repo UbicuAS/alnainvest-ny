@@ -251,12 +251,17 @@ enn sin egen diameter, og skal den fortsatt lese som en form ute på siden, kan
 den ikke være bredere enn skjermen. Målt på 1440×900: stiger 46 % av
 skjermhøyden og dekker 64 % av bredden, med apeks 24 % inn fra venstre.
 
-⚠️ **Under 760 px er boblen slått helt av.** På en høy, smal telefon kan den
-ikke være både «halve skjermen» og «ute på siden» — den ender som en bue over
-hele bredden, altså ikke formen vi er ute etter. Der er en ren kant bedre enn
-en halvgod form. **Klaringen (`.har-boble-under`) nullstilles i samme
-mediespørring** — den finnes utelukkende for å gi boblen plass, og uten boble
-ville den stått igjen som et tomrom på et par hundre piksler.
+⚠️ **Boblen vises kun fra 1080 px og opp** — altså ikke på mobil og ikke på
+nettbrett. På en smal skjerm kan den ikke være både «halve skjermen» og «ute
+på siden»; den ender som en bue over hele bredden, altså ikke formen vi er ute
+etter. Der er en ren kant bedre enn en halvgod form.
+
+**1080 px, ikke 1000 px som resten av bruddene.** Et nettbrett i høydeformat er
+inntil 1024 px bredt, så med 1000 ville iPad Pro fått boblen likevel.
+
+**Klaringen (`.har-boble-under`) nullstilles i samme mediespørring** — den
+finnes utelukkende for å gi boblen plass, og uten boble ville den stått igjen
+som et tomrom på et par hundre piksler.
 
 **Strekningen avgjør om bevegelsen leses.** Målt scroll fra flat til ferdig:
 25 % ≈ 110 px var over før man rakk å se den og føltes som om den stoppet.

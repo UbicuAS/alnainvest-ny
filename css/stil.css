@@ -470,16 +470,21 @@ p:last-child {
   }
 }
 
-/* Under 760 px droppes boblen helt.
+/* Boblen vises KUN på skjermer fra 1080 px og opp — altså ikke på mobil og
+   ikke på nettbrett.
 
    En sirkel som skal ligge ute på siden kan ikke samtidig være høy nok til
    å bety noe på en smal skjerm — den ender som en bue over hele bredden,
    altså ikke formen vi er ute etter. Da er en ren kant bedre enn en halvgod
    form.
 
+   1080 px, ikke 1000 px som resten av bruddene: et nettbrett i høydeformat
+   er inntil 1024 px bredt, og med 1000 ville iPad Pro fått boblen likevel.
+
    Klaringen i seksjonen foran fjernes samtidig: den finnes utelukkende for
-   å gi boblen plass, og uten boble ville den stått igjen som et tomrom. */
-@media (max-width: 759px) {
+   å gi boblen plass, og uten boble ville den stått igjen som et tomrom på
+   et par hundre piksler. */
+@media (max-width: 1079px) {
   .boble::before,
   .boble::after {
     display: none;
