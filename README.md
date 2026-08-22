@@ -256,7 +256,12 @@ Fire ting er lette å rote til hvis noen justerer den senere:
 
 4. **Stigningen må være mindre enn diameteren.** Er den større, kommer
    sirkelens underkant innenfor seksjonen og formen leser som en svevende ball
-   framfor noe som stiger opp nedenfra.
+   framfor noe som stiger opp nedenfra. Derfor `min(66vh, --boble-d * 0.9)`.
+
+**Størrelsen er om lag to tredeler av skjermen på det meste** — 72 % av bredden
+og 66 % av høyden. Taket på 1400 px finnes for at forholdet skal holde seg også
+på brede skjermer; med et lavere tak krympet den til 57 % av bredden på
+1920 px.
 
 ⚠️ **Hele formen hviler på hårstreken.** Målt kontrast mellom sirkel og vert:
 **referansen 11,2:1** (kremhvit mot mørk grønn), **vår 1,1:1**. Vår palett er

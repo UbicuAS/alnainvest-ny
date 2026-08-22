@@ -113,15 +113,18 @@
      --boble-h bor her fordi TO regler trenger den: boblen selv, og
      klaringen i seksjonen foran. Står de hver for seg, driver de fra
      hverandre og buen legger seg over teksten. */
-  /* Målt på referansen (more-effect-104448.framer.app): sirkelen er 60 % av
-     skjermbredden og ligger flush mot venstre kant, ikke delvis utenfor. */
-  --boble-d: min(60vw, 880px);
+  /* Sirkelen dekker om lag to tredeler av skjermen på det meste — 72 % av
+     bredden og 66 % av høyden. Taket på 1400 px finnes for at forholdet skal
+     holde seg også på brede skjermer; med et lavere tak krympet den til 57 %
+     av bredden på 1920 px. Den ligger flush mot venstre kant, som referansen
+     (more-effect-104448.framer.app), ikke delvis utenfor. */
+  --boble-d: min(72vw, 1400px);
   --boble-x: clamp(4px, 0.5vw, 8px);
   /* Hvor langt den stiger opp i seksjonen. Bundet til BÅDE skjermhøyden og
      diameteren: er stigningen større enn diameteren, kommer sirkelens
      underkant innenfor seksjonen og formen leser som en svevende ball
      framfor noe som stiger opp nedenfra. */
-  --boble-h: min(46vh, calc(var(--boble-d) * 0.9));
+  --boble-h: min(66vh, calc(var(--boble-d) * 0.9));
 
   /* Bevegelse */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
