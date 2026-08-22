@@ -11,6 +11,7 @@ ingen server eller rammeverk for å vise dem.
 Se README.md for hvorfor det er et byggesteg her i det hele tatt.
 """
 
+import hashlib
 import html
 import os
 import re
@@ -88,6 +89,21 @@ NAV = [
 A_UT = "M32 5 L60 61 L47.5 61 L32 30.5 L16.5 61 L4 61 Z"
 A_HOYRE = "M32 5 L60 61 L47.5 61 L32 30.5 Z"
 ORD_D = None  # fylles fra merkevare/logo.svg ved bygging
+
+
+def innholdsmerke(rel):
+    """Kort hash av en fils innhold, til bruk som versjon i URL-en.
+
+    Uten dette lenkes `/css/stil.css` uendret ved hver utgivelse, og GitHub
+    Pages sender `cache-control: max-age=600`. Nettleseren viser da en gammel
+    kopi etter en endring — det rammet en gjennomgang med Marius 22. aug, der
+    en utlagt endring så ut som om den ikke hadde skjedd.
+
+    Hashen endrer seg kun når fila endrer seg, så bufferet gjenbrukes så lenge
+    innholdet er likt.
+    """
+    data = (ROT / rel).read_bytes()
+    return hashlib.sha256(data).hexdigest()[:10]
 
 
 def les_ordmerke():
@@ -482,7 +498,7 @@ def bunn():
 </div>
 </footer>
 {STRIPE}
-<script src="/js/side.js" defer></script>'''
+<script src="/js/side.js?v={innholdsmerke('js/side.js')}" defer></script>'''
 
 
 def side(
@@ -533,7 +549,7 @@ def side(
 
 <link rel="preload" href="/fonter/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonter/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/stil.css">
+<link rel="stylesheet" href="/css/stil.css?v={innholdsmerke('css/stil.css')}">
 {ekstra_hode}
 {strukturert}
 </head>

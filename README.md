@@ -52,6 +52,20 @@ Skriver `index.html`, de åtte undersidene, `404.html`, `sitemap.xml`,
 Pillow (`pip install pillow`) — Pillow brukes til å lese bildemål så `srcset`
 og `width`/`height` blir riktige.
 
+### Stilark og skript får innholdshash
+
+`bygg.py` lenker dem som `/css/stil.css?v=<hash>`, der hashen er de ti første
+tegnene av en SHA-256 over filas innhold.
+
+**Uten dette viser nettleseren en gammel kopi etter en endring.** GitHub Pages
+sender `cache-control: max-age=600` på statiske filer, og med en uendret URL
+har nettleseren ingen grunn til å hente på nytt. Det rammet en gjennomgang med
+Marius 22. august: en endring var lagt ut og verifisert i den serverte fila,
+men så ut som om ingenting hadde skjedd i nettleseren.
+
+Hashen endrer seg **bare** når fila endrer seg, så bufferet gjenbrukes så lenge
+innholdet er likt.
+
 ### Hvorfor et byggesteg
 
 Ni sider deler samme toppfelt, mobilmeny og bunnfelt. Håndskrevet ville det
