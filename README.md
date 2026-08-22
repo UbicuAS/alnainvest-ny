@@ -214,41 +214,44 @@ dem korte — det er derfor heltetittelen er delt i tre linjer og ikke én lang.
 
 ### Om boblen
 
-Tre ting er lette å rote til hvis noen justerer den senere:
+Det er en **sirkel plassert ut mot venstre**, ikke en bue over hele bredden.
+Forskjellen er ikke kosmetisk: en kuppel som spenner hele skjermen leser som en
+horisont, mens en sirkel ute på siden leser som en form som stiger opp bak
+innholdet. Målt mot referansen ligger apeks 24–29 % inn fra venstre, og buen
+dekker 50–67 % av skjermen.
+
+Fire ting er lette å rote til hvis noen justerer den senere:
 
 1. **Grunntilstanden er ferdig vokst.** Animasjonen ligger bak `@supports
    (animation-timeline: view())`. Firefox støtter det ikke ennå, og der får
-   man en pen statisk kuppel framfor et hull i designet. Snur du dette — skjuler
+   man en pen statisk form framfor et hull i designet. Snur du dette — skjuler
    som utgangspunkt og viser ved scroll — forsvinner overgangen helt i Firefox.
 
-2. **Bredden avgjør om formen leses.** Første forsøk var 190 vw mot 64 px
-   høyde; da ble buen så slak at den så ut som en rett strek — under 40 px
-   stigning over synsfeltet. 112 vw mot `clamp(4.5rem, 12vw, 15rem)` gir nesten
-   det dobbelte, og formen leser som en kuppel.
+2. **Begge pseudoelementene klippes til bare det som stikker opp.**
+   `::before` er fyllet, `::after` er hårstreken. Uten `clip-path` ville
+   hårstreken tegnet en hel sirkel, også nede inni seksjonen der den ikke skal
+   synes.
 
-3. **Hårstreken er ikke pynt.** Paletten er gjennomgående mørk, så to flater
-   som møtes har for lav kontrast til at kurven synes av seg selv. Den 1 px lyse
-   buen er dét som gjør formen synlig.
+3. **Origo for skaleringen ligger PÅ klippelinja**, ikke i formens midte. Da
+   kollapser `scaleY(0)` ned i seksjonskanten framfor å krympe mot sitt eget
+   sentrum.
 
-Tidslinjen er definert på **seksjonen** (`view-timeline-name`), ikke på
-kuppelen. Kuppelen er skalert til null i starten, og et element uten høyde er
-et upålitelig grunnlag for `view()`.
+4. **Hårstreken er ikke pynt.** Paletten er gjennomgående mørk, så to flater
+   som møtes har for lav kontrast til at kurven synes av seg selv.
 
-**Kuppelhøyden ligger i `--kuppel-h`, og det er med vilje.** To regler trenger
-den: selve kuppelen, og klaringen i seksjonen foran (`.har-boble-under`).
-Kuppelen stiger opp *i* seksjonen over, så uten klaring legger buen seg over
-teksten — målt til 54 px klaring mot 86 px kuppel før dette ble rettet. Står de
-to målene hver for seg, driver de fra hverandre ved neste justering.
+**Målene henger sammen.** `--boble-d` (diameter), `--boble-h` (hvor høyt den
+stikker opp) og `--boble-x` (hvor langt til venstre). `--boble-h` brukes både
+av boblen og av klaringen i seksjonen foran (`.har-boble-under`) — boblen
+stiger opp *i* seksjonen over, så uten klaring legger buen seg over teksten.
+Målt til 54 px klaring mot 86 px boble før dette ble rettet.
 
-Klaringen settes med en klasse i markupen framfor med `:has()`, så den ikke
-avhenger av nettleserstøtte.
+**Strekningen avgjør om bevegelsen leses.** Målt scroll fra flat til ferdig:
+25 % ≈ 110 px var over før man rakk å se den og føltes som om den stoppet.
+55 % ≈ 205 px lar boblen stige gjennom hele det overgangen er synlig.
 
 Boblen brukes **ett** sted: der den nesten svarte «Dette gjør vi»-seksjonen
-stiger opp over det mørkeblå statistikkpanelet. Der er det en ekte
-fargeovergang, så kurven leser både på farge og hårstrek. Prøvd mot heltebildet
-først — den fungerte, men da hviler formen på hårstreken alene.
-
-Én kuppel er et grep. Flere blir en manér.
+stiger opp over det mørkeblå statistikkpanelet. Én boble er et grep. Flere blir
+en manér.
 
 **All bevegelse ligger inne i `@media (prefers-reduced-motion: no-preference)`.**
 Grunntilstanden er ferdig og synlig. Det betyr at ingenting kan bli stående

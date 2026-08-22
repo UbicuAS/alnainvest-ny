@@ -105,10 +105,17 @@
   --luft: clamp(5rem, 11vw, 10rem);
   --radius: 2px;
 
-  /* Kuppelhøyden bor her fordi TO regler trenger den: selve kuppelen, og
+  /* Boblen. Tre mål, og de henger sammen:
+       --boble-d  sirkelens diameter
+       --boble-h  hvor høyt den stikker opp over seksjonskanten
+       --boble-x  hvor langt til venstre den ligger
+
+     --boble-h bor her fordi TO regler trenger den: boblen selv, og
      klaringen i seksjonen foran. Står de hver for seg, driver de fra
      hverandre og buen legger seg over teksten. */
-  --kuppel-h: clamp(6rem, 20vw, 21rem);
+  --boble-d: min(78vw, 980px);
+  --boble-h: clamp(4.5rem, 11vw, 11rem);
+  --boble-x: -10vw;
 
   /* Bevegelse */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -358,15 +365,19 @@ p:last-child {
 }
 
 /* --- Boble: seksjonen vokser opp og dekker den foran ----------------------
-   En kuppel i seksjonens egen bakgrunnsfarge, plassert RETT OVER den, som
-   vokser når seksjonen rulles inn. Det er ikke pynt oppå innholdet — det er
-   selve overgangen mellom to bakgrunnsfarger, og derfor eldes den ikke som
-   en effekt.
+   En SIRKEL i seksjonens egen bakgrunnsfarge, plassert ut mot venstre og
+   litt over seksjonskanten, som vokser når seksjonen rulles inn.
 
-   Grunntilstanden er FERDIG VOKST. Alt som animerer ligger bak
-   `@supports` og `prefers-reduced-motion`, slik at en nettleser uten
-   støtte — eller en bruker som har slått av bevegelse — får en pen,
-   statisk kuppel framfor et hull i designet. */
+   Merk at det er en sirkel og ikke en bue over hele bredden. En kuppel som
+   spenner hele skjermen leser som en horisont; en sirkel ute på siden leser
+   som en form som stiger opp bak innholdet — og det er dét referansen gjør.
+   Målt: apeks ligger 24–29 % inn fra venstre, og buen dekker 50–67 % av
+   skjermen.
+
+   Grunntilstanden er FERDIG VOKST. Alt som animerer ligger bak `@supports`
+   og `prefers-reduced-motion`, slik at en nettleser uten støtte — eller en
+   bruker som har slått av bevegelse — får en pen, statisk form framfor et
+   hull i designet. */
 .boble {
   position: relative;
   z-index: 3;
@@ -376,44 +387,35 @@ p:last-child {
   margin-top: -1px;
 }
 
-/* Kuppelen stiger opp I seksjonen foran. Den seksjonen må derfor ha
-   klaring nederst, ellers legger buen seg over teksten — målt til 54 px
-   klaring mot 86 px kuppel før dette. Regnet ut FRA kuppelhøyden, ikke
-   gjettet, så de to ikke kan komme i utakt. Settes eksplisitt i markupen
-   framfor med `:has()`, så det ikke avhenger av nettleserstøtte. */
-.har-boble-under {
-  padding-bottom: calc(var(--kuppel-h) + 2.5rem);
+/* ::before er fyllet, ::after er hårstreken langs buen. Begge klippes til
+   BARE den delen som stikker opp over seksjonskanten. Uten klippingen ville
+   hårstreken tegnet en full sirkel, også nede inni seksjonen der den ikke
+   skal synes. */
+.boble::before,
+.boble::after {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--boble-h));
+  left: var(--boble-x);
+  width: var(--boble-d);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  clip-path: inset(0 0 calc(100% - var(--boble-h)) 0);
+  /* Origo ligger PÅ klippelinja, så scaleY(0) kollapser formen ned i
+     seksjonskanten framfor å krympe mot sin egen midte. */
+  transform-origin: 50% var(--boble-h);
+  transform: scaleY(var(--vokst, 1));
+  pointer-events: none;
 }
 
 .boble::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 100%;
-  /* Bredden avgjør hvor mye buen faktisk stiger over synsfeltet, og det er
-     dét som avgjør om den leser som en kuppel eller som en strek. Målt
-     stigning over synsfeltet:
-
-         190vw / 4vw   under 40 px  — leste som en rett strek
-         112vw / 12vw    40–95 px   — synlig, men så statisk ut
-         104vw / 20vw   70–209 px   — kuppel, som referansen
-
-     Kantene skal så vidt ligge utenfor skjermen: mye bredere, og man ser
-     bare den flate midten av ellipsen. */
-  width: 104vw;
-  height: var(--kuppel-h);
-  margin-bottom: -1px;
   background: inherit;
-  /* Hårstreken er ikke pynt. Paletten vår er gjennomgående mørk, så to
-     flater som møtes har for lav kontrast til at kurven leser av seg selv.
-     Den 1 px lyse buen er dét som gjør formen synlig — samme virkemiddel
-     som skiller alle andre flater på siden. */
+}
+
+/* Hårstreken er ikke pynt. Paletten vår er gjennomgående mørk, så to flater
+   som møtes har for lav kontrast til at kurven leser av seg selv. */
+.boble::after {
   border: 1px solid rgba(255, 255, 255, 0.22);
-  border-bottom: 0;
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  transform: translateX(-50%) scaleY(var(--vokst, 1));
-  transform-origin: bottom center;
-  pointer-events: none;
 }
 
 /* Variant for de lyse/mørke vekslingene ellers på siden */
@@ -421,35 +423,42 @@ p:last-child {
   background: var(--bunn);
 }
 
+/* Boblen stiger opp I seksjonen foran. Den seksjonen må derfor ha klaring
+   nederst, ellers legger buen seg over teksten — målt til 54 px klaring mot
+   86 px boble før dette ble rettet. Regnet ut FRA høyden, ikke gjettet, så
+   de to ikke kan komme i utakt. Settes eksplisitt i markupen framfor med
+   `:has()`, så det ikke avhenger av nettleserstøtte. */
+.har-boble-under {
+  padding-bottom: calc(var(--boble-h) + 2.5rem);
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* Tidslinjen defineres på SEKSJONEN, ikke på kuppelen. Kuppelen er
-       skalert til null i starten, og et element uten høyde er et upålitelig
+    /* Tidslinjen defineres på SEKSJONEN, ikke på boblen. Boblen er skalert
+       til null i starten, og et element uten høyde er et upålitelig
        grunnlag for view(). */
     .boble {
       view-timeline-name: --boble-inn;
       view-timeline-axis: block;
     }
 
-    .boble::before {
+    .boble::before,
+    .boble::after {
       animation: boble-vokser linear both;
       animation-timeline: --boble-inn;
-      /* Kort strekning = rask vekst. Målt scroll fra flat til ferdig:
-         62 % ≈ 270 px, 35 % ≈ 155 px, 25 % ≈ 110 px.
-
-         Starten er flyttet til 5 % med vilje. Begynner veksten i det
-         seksjonen så vidt titter fram nederst, er kuppelen ferdig før man
-         rekker å se på den — og da leser den som en statisk form framfor
-         en bevegelse. */
-      animation-range: entry 5% entry 25%;
+      /* Strekningen avgjør om bevegelsen leses. Målt scroll fra flat til
+         ferdig: 25 % ≈ 110 px — den var over før man rakk å se den, og
+         føltes som om den «stoppet». 55 % ≈ 205 px lar boblen stige
+         gjennom hele det overgangen er synlig. */
+      animation-range: entry 8% entry 55%;
     }
 
     @keyframes boble-vokser {
       from {
-        transform: translateX(-50%) scaleY(0);
+        transform: scaleY(0);
       }
       to {
-        transform: translateX(-50%) scaleY(1);
+        transform: scaleY(1);
       }
     }
   }
