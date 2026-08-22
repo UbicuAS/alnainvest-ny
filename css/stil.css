@@ -409,18 +409,11 @@ p:last-child {
 }
 
 .boble-vert::before {
-  /* Fargen alene kan ikke bære formen her. Målt: referansen har 11,2:1
-     mellom sirkel og vert (kremhvit mot mørk grønn); vår palett gir 1,1:1.
-     Derfor et svakt lysfall langs overkanten, som om kurven fanger lys —
-     det er dette, sammen med hårstreken, som gjør formen synlig uten å
-     bryte med det mørke temaet. Nederst er den ren --bunn, så skjøten mot
-     seksjonen under er sømløs. */
-  background: radial-gradient(
-      circle at 50% 0,
-      rgba(255, 255, 255, 0.075),
-      rgba(255, 255, 255, 0) 58%
-    ),
-    var(--bunn);
+  /* Nøyaktig samme farge som seksjonen under — ingen gradient, ingen
+     lysfall. Et lysfall her gjorde sirkelen synlig, men fikk den til å lese
+     som en grå flate framfor som selve seksjonen som stiger opp, og skjøten
+     nederst sluttet å være sømløs. Formen bæres av hårstreken alene. */
+  background: var(--bunn);
 }
 
 /* Målepunktet for tidslinjen: ligger på seksjonens underkant, er 1 px høy
@@ -436,11 +429,10 @@ p:last-child {
    mot mørk grønn; vår palett er gjennomgående mørk, og uten streken har de to
    flatene for lav kontrast til at kurven leser. */
 .boble-vert::after {
+  /* Hele formen hviler på denne ene streken. Paletten er gjennomgående mørk
+     — målt 1,1:1 mellom sirkel og vert, mot 11,2:1 i referansen — så uten
+     streken finnes ikke kurven. Fjern den, og effekten forsvinner. */
   border: 1px solid rgba(255, 255, 255, 0.3);
-  /* Skyggen faller UTOVER, altså opp i verten, og mørkner flaten rett over
-     buen. Det øker forskjellen på de to sidene av kanten uten å endre noen
-     av fargene. */
-  box-shadow: 0 -8px 44px -6px rgba(0, 0, 0, 0.8);
 }
 
 @supports (animation-timeline: view()) {
@@ -479,10 +471,15 @@ p:last-child {
     }
 
     /* Starter nede ved seksjonskanten — altså akkurat utenfor det verten
-       viser — og stiger opp til hviletilstanden. */
+       viser — og stiger opp OG vokser til hviletilstanden.
+
+       Skaleringen går rundt sirkelens eget sentrum. Underkanten ligger
+       uansett godt under seksjonskanten gjennom hele forløpet, så den blir
+       aldri synlig; ville den det, leste formen som en svevende ball
+       framfor noe som stiger opp nedenfra. */
     @keyframes boble-stiger {
       from {
-        transform: translateY(var(--boble-h));
+        transform: translateY(var(--boble-h)) scale(0.68);
       }
       to {
         transform: none;

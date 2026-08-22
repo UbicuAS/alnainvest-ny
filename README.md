@@ -244,12 +244,21 @@ Fire ting er lette å rote til hvis noen justerer den senere:
    sirkelens underkant innenfor seksjonen og formen leser som en svevende ball
    framfor noe som stiger opp nedenfra.
 
-⚠️ **Fargen alene kan ikke bære formen her.** Målt kontrast mellom sirkel og
-vert: **referansen 11,2:1** (kremhvit mot mørk grønn), **vår 1,1:1**. Vår
-palett er gjennomgående mørk, og den forskjellen finnes ikke. Derfor bæres
-formen av tre ting sammen: en 1 px hårstrek, et svakt lysfall langs sirkelens
-overkant, og en skygge som faller utover og mørkner flaten rett over buen.
-Fjerner du dem, forsvinner formen — de er ikke pynt.
+⚠️ **Hele formen hviler på hårstreken.** Målt kontrast mellom sirkel og vert:
+**referansen 11,2:1** (kremhvit mot mørk grønn), **vår 1,1:1**. Vår palett er
+gjennomgående mørk, og den forskjellen finnes ikke. Fjerner du den 1 px lyse
+streken, forsvinner kurven — den er ikke pynt.
+
+**Sirkelen skal ha nøyaktig samme farge som seksjonen under**, uten gradient
+og uten skygge. Et lysfall langs overkanten ble prøvd og gjorde den lettere å
+se, men den leste da som en grå flate framfor som selve seksjonen som stiger
+opp, og skjøten nederst sluttet å være sømløs.
+
+**Sirkelen både stiger og vokser** (`translateY` + `scale(0.68)` → `none`).
+Skaleringen går rundt sirkelens eget sentrum. Kontrollert gjennom hele
+forløpet: underkanten ligger 413–580 px under seksjonskanten og blir aldri
+synlig — ville den det, leste formen som en svevende ball framfor noe som
+stiger opp nedenfra.
 
 ⚠️ **Boblen vises kun fra 1080 px og opp** — ikke på mobil, ikke på nettbrett.
 En sirkel på 60 % av bredden blir på en smal skjerm en bue over hele bredden,
