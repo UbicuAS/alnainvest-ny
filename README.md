@@ -245,6 +245,14 @@ av boblen og av klaringen i seksjonen foran (`.har-boble-under`) — boblen
 stiger opp *i* seksjonen over, så uten klaring legger buen seg over teksten.
 Målt til 54 px klaring mot 86 px boble før dette ble rettet.
 
+**Stigningen er bundet til både skjermhøyden og diameteren:**
+`min(46vh, calc(var(--boble-d) * 0.9))`. En sirkel kan ikke stikke høyere opp
+enn sin egen diameter, og skal den fortsatt lese som en form ute på siden, kan
+den ikke være bredere enn skjermen. **På en høy, smal telefon kan man derfor
+ikke få både «halve skjermen» og «ute på siden» — der vinner det siste.** Målt:
+på 1440×900 stiger den 46 % av skjermhøyden og dekker 64 % av bredden; på
+375×812 blir det 30 % av høyden og 72 % av bredden.
+
 **Strekningen avgjør om bevegelsen leses.** Målt scroll fra flat til ferdig:
 25 % ≈ 110 px var over før man rakk å se den og føltes som om den stoppet.
 55 % ≈ 205 px lar boblen stige gjennom hele det overgangen er synlig.
