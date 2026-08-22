@@ -248,10 +248,15 @@ Målt til 54 px klaring mot 86 px boble før dette ble rettet.
 **Stigningen er bundet til både skjermhøyden og diameteren:**
 `min(46vh, calc(var(--boble-d) * 0.9))`. En sirkel kan ikke stikke høyere opp
 enn sin egen diameter, og skal den fortsatt lese som en form ute på siden, kan
-den ikke være bredere enn skjermen. **På en høy, smal telefon kan man derfor
-ikke få både «halve skjermen» og «ute på siden» — der vinner det siste.** Målt:
-på 1440×900 stiger den 46 % av skjermhøyden og dekker 64 % av bredden; på
-375×812 blir det 30 % av høyden og 72 % av bredden.
+den ikke være bredere enn skjermen. Målt på 1440×900: stiger 46 % av
+skjermhøyden og dekker 64 % av bredden, med apeks 24 % inn fra venstre.
+
+⚠️ **Under 760 px er boblen slått helt av.** På en høy, smal telefon kan den
+ikke være både «halve skjermen» og «ute på siden» — den ender som en bue over
+hele bredden, altså ikke formen vi er ute etter. Der er en ren kant bedre enn
+en halvgod form. **Klaringen (`.har-boble-under`) nullstilles i samme
+mediespørring** — den finnes utelukkende for å gi boblen plass, og uten boble
+ville den stått igjen som et tomrom på et par hundre piksler.
 
 **Strekningen avgjør om bevegelsen leses.** Målt scroll fra flat til ferdig:
 25 % ≈ 110 px var over før man rakk å se den og føltes som om den stoppet.

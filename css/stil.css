@@ -470,6 +470,26 @@ p:last-child {
   }
 }
 
+/* Under 760 px droppes boblen helt.
+
+   En sirkel som skal ligge ute på siden kan ikke samtidig være høy nok til
+   å bety noe på en smal skjerm — den ender som en bue over hele bredden,
+   altså ikke formen vi er ute etter. Da er en ren kant bedre enn en halvgod
+   form.
+
+   Klaringen i seksjonen foran fjernes samtidig: den finnes utelukkende for
+   å gi boblen plass, og uten boble ville den stått igjen som et tomrom. */
+@media (max-width: 759px) {
+  .boble::before,
+  .boble::after {
+    display: none;
+  }
+
+  .har-boble-under {
+    padding-bottom: 0;
+  }
+}
+
 /* --- Fastlåst bakgrunnsbilde --------------------------------------------
    clip-path på forelderen gjør at position:fixed-barn fester seg til
    DEN i stedet for til vindusruta. Det gir «bakgrunnen henger igjen»
