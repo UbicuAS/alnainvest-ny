@@ -1,0 +1,7 @@
+---
+// smuler: [[url, navn]]. Det siste leddet er siden man står på.
+const { smuler } = Astro.props;
+---
+<nav class="smuler" aria-label="Du er her"><ol>{smuler.map(([url, navn], i) => i === smuler.length - 1
+  ? <li><span aria-current="page">{navn}</span></li>
+  : <li><a href={url}>{navn}</a></li>)}</ol></nav>

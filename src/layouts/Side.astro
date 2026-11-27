@@ -1,0 +1,115 @@
+---
+import Ikon from '../components/Ikon.astro';
+import Logo from '../components/Logo.astro';
+import { ADRESSE, DOMENE, EPOST, FIRMA, FORHANDSVISNING, NAV, ORGNR, POSTNR, POSTSTED, STIFTET, TLF_URI, TLF_VIS } from '../data/firma.mjs';
+import { NETTSTED, ORGANISASJON } from '../data/strukturert.mjs';
+import { versjonert } from '../lib/filer.mjs';
+
+interface Props {
+  tittel: string;
+  beskrivelse: string;
+  kanonisk: string;
+  aktiv?: string;
+  paaBilde?: boolean;
+  ld?: object[];
+  delebilde?: string;
+}
+const { tittel, beskrivelse, kanonisk, aktiv = '', paaBilde = false, ld = [], delebilde = '/merkevare/delebilde.jpg' } = Astro.props;
+const robots = FORHANDSVISNING
+  ? 'noindex, nofollow, noarchive'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+// «</» escapes, så ingen tekst kan lukke skript-taggen.
+const strukturert = [ORGANISASJON, NETTSTED, ...ld].map((x) => JSON.stringify(x).replaceAll('</', '<\\/'));
+---
+<!doctype html>
+<html lang="nb-NO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{tittel}</title>
+  <meta name="description" content={beskrivelse}>
+  <link rel="canonical" href={`${DOMENE}${kanonisk}`}>
+  <meta name="robots" content={robots}>
+  <meta name="author" content={FIRMA}>
+  <meta name="theme-color" content="#0d1420">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={FIRMA}>
+  <meta property="og:locale" content="nb_NO">
+  <meta property="og:title" content={tittel}>
+  <meta property="og:description" content={beskrivelse}>
+  <meta property="og:url" content={`${DOMENE}${kanonisk}`}>
+  <meta property="og:image" content={`${DOMENE}${delebilde}`}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={`${FIRMA} — eiendomsutleie, malerarbeid og tømrerarbeid i Oslo`}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={tittel}>
+  <meta name="twitter:description" content={beskrivelse}>
+  <meta name="twitter:image" content={`${DOMENE}${delebilde}`}>
+  <link rel="icon" href="/merkevare/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/merkevare/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/merkevare/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/fonter/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonter/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href={versjonert('css/stil.css')}>
+  <slot name="hode" />
+  {strukturert.map((json) => <script is:inline type="application/ld+json" set:html={json} />)}
+</head>
+<body>
+  <a class="hopplenke" href="#innhold">Hopp til innholdet</a>
+  <header class={paaBilde ? 'topp topp--paa-bilde' : 'topp'}>
+    <div class="ramme topp__inner">
+      <Logo />
+      <nav class="meny" aria-label="Hovedmeny">{NAV.map(([u, n]) => <a href={u} aria-current={u === aktiv ? 'page' : undefined}>{n}</a>)}</nav>
+      <div class="topp__hoyre">
+        <a class="telefonlenke" href={`tel:${TLF_URI}`} aria-label={`Ring oss på ${TLF_VIS}`}><Ikon navn="tlf" /><span>{TLF_VIS}</span></a>
+        <a class="knapp knapp--tom" href="/kontakt/">Gratis befaring</a>
+        <button class="luke" type="button" aria-expanded="false" aria-controls="mobilmeny" aria-label="Åpne menyen"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobilmeny" id="mobilmeny">
+    <a href="/">Forside</a>{NAV.map(([u, n]) => <a href={u}>{n}</a>)}<a href="/kontakt/">Kontakt</a>
+    <a class="knapp" href={`tel:${TLF_URI}`}><Ikon navn="tlf" />Ring {TLF_VIS}</a>
+    <p class="mobilmeny__kontakt">{ADRESSE}, {POSTNR} {POSTSTED}<br><a href={`mailto:${EPOST}`}>{EPOST}</a></p>
+  </div>
+  <main id="innhold"><slot /></main>
+  <footer class="bunn">
+    <div class="ramme">
+      <div class="bunn__topp">
+        <div>
+          <Logo etikett="Alna Invest AS" />
+          <p class="bunn__om">Eiendomsselskap i Oslo siden {STIFTET}. Vi eier og leier ut egne eiendommer, og tar maler- og tømreroppdrag med egne håndverkere.</p>
+        </div>
+        <div>
+          <h2>Dette gjør vi</h2>
+          <ul>{NAV.slice(0, 4).map(([u, n]) => <li><a href={u}>{n}</a></li>)}<li><a href="/om-oss/">Om oss</a></li></ul>
+        </div>
+        <div>
+          <h2>Kontakt</h2>
+          <ul>
+            <li><a href={`tel:${TLF_URI}`}>{TLF_VIS}</a></li>
+            <li><a href={`mailto:${EPOST}`}>{EPOST}</a></li>
+            <li>{ADRESSE}<br>{POSTNR} {POSTSTED}</li>
+            <li>Org.nr. {ORGNR}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bunn__strek">
+        <p>© <span id="aarstall">2026</span> {FIRMA}</p>
+        <ul><li><a href="/personvern/">Personvern</a></li><li><a href="/kontakt/">Kontakt</a></li></ul>
+      </div>
+    </div>
+  </footer>
+  {FORHANDSVISNING && (
+    <div class="forhandsvisning" role="note">
+      <strong>Forhåndsvisning</strong>
+      <span>Forslag til ny nettside for Alna Invest AS. Ikke den offentlige siden — den ligger fortsatt på <a href="https://www.alnainvest.no" rel="noopener">alnainvest.no</a>.</span>
+      <span class="forhandsvisning__av">Ubicu AS</span>
+    </div>
+  )}
+  <script is:inline src={versjonert('js/side.js')} defer></script>
+</body>
+</html>

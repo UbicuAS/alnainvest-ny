@@ -1,0 +1,78 @@
+---
+import Side from '../layouts/Side.astro';
+import Bilde from '../components/Bilde.astro';
+import Linjer from '../components/Linjer.astro';
+import Oppfordring from '../components/Oppfordring.astro';
+import Smuler from '../components/Smuler.astro';
+import { DOMENE, FIRMA } from '../data/firma.mjs';
+import { brodsmulerLd } from '../data/strukturert.mjs';
+import { prosjekter } from '../data/innhold.json';
+
+const smuler = [['/', 'Forside'], ['/prosjekter/', 'Prosjekter']];
+const listeLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `Prosjekter — ${FIRMA}`,
+  itemListElement: prosjekter.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.navn, url: `${DOMENE}/prosjekter/#${p.id}` })),
+};
+const FIGUR = '(min-width: 900px) 620px, 92vw';
+---
+<Side
+  tittel="Prosjekter i Oslo — bygg vi har satt i stand | Alna Invest"
+  beskrivelse="Se prosjekter Alna Invest AS har utført og forvalter i Oslo: Tuengen Allé 18, Liljeveien 17, Venåsvegen 26A, Liljeveien 19 og Liljeveien 1 B–C."
+  kanonisk="/prosjekter/"
+  aktiv="/prosjekter/"
+  paaBilde
+  ld={[brodsmulerLd(smuler), listeLd]}
+>
+  <section class="fast">
+    <div class="fast__media"><Bilde navn="liljeveien-1bc1" alt="Rekkehusene i Liljeveien 1 B–C i Oslo" sizes="100vw" lazy={false} prioritet /></div>
+    <div class="fast__innhold banner">
+      <div class="ramme">
+        <Smuler smuler={smuler} />
+        <p class="stikkord">Utvalgte prosjekter</p>
+        <h1 class="sig linjer"><Linjer tekst="Bygg vi har hatt|hendene i." /></h1>
+        <p class="banner__ingress">Noen eier og drifter vi selv, andre har vi satt i stand for andre. Her er fem av dem, med bilder av hvordan de står i dag.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seksjon--tett">
+    <div class="ramme">
+      <div class="prosjektrutenett prosjektrutenett--full">
+        {prosjekter.map((p, i) => (
+          <a class={`prosjekt sig sig-${Math.min(i, 4)}`} href={`/prosjekter/#${p.id}`}>
+            <div class="prosjekt__bilde">
+              <span class="prosjekt__merke">{p.merke}</span>
+              <Bilde navn={p.bilder[0]} alt={p.alt[0]} sizes={i === 0 ? '(min-width: 1040px) 1160px, 100vw' : '(min-width: 1040px) 380px, (min-width: 700px) 46vw, 92vw'} />
+            </div>
+            <div class="prosjekt__tekst">
+              <h3>{p.navn}</h3>
+              <span class="prosjekt__sted">{p.sted}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {prosjekter.map((p, i) => {
+    const tekst = (
+      <div class="sig">
+        <p class="stikkord">{p.merke}</p>
+        <h2>{p.navn}</h2>
+        <p class="ingress" style="margin-top:1.4rem">{p.tekst}</p>
+        <p class="liten" style="margin-top:1.6rem">{p.sted}</p>
+      </div>
+    );
+    const bilder = (
+      <div class="sig sig-1"><div class="bildepar">{p.bilder.slice(0, 2).map((b, j) => <figure class="figur"><Bilde navn={b} alt={p.alt[j]} sizes={FIGUR} /></figure>)}</div></div>
+    );
+    // Annenhver blokk har bildene først og mørkere bakgrunn.
+    return (
+      <section class={i % 2 ? 'seksjon flate-1' : 'seksjon'} id={p.id}><div class="ramme"><div class="delt delt--midt">{i % 2 ? [bilder, tekst] : [tekst, bilder]}</div></div></section>
+    );
+  })}
+
+  <Oppfordring tittel="Har du et bygg som trenger et løft?" tekst="Vi kommer på befaring, ser på det med deg og sier ærlig hva vi mener bør gjøres — og hva som godt kan vente." />
+</Side>

@@ -1,0 +1,89 @@
+---
+import Side from '../layouts/Side.astro';
+import Bilde from '../components/Bilde.astro';
+import Linjer from '../components/Linjer.astro';
+import Oppfordring from '../components/Oppfordring.astro';
+import Smuler from '../components/Smuler.astro';
+import { ADRESSE, FIRMA, ORGNR, POSTNR, POSTSTED, STIFTET } from '../data/firma.mjs';
+import { brodsmulerLd } from '../data/strukturert.mjs';
+
+const smuler = [['/', 'Forside'], ['/om-oss/', 'Om oss']];
+const fakta = [
+  ['Foretaksnavn', FIRMA],
+  ['Organisasjonsnummer', ORGNR],
+  ['Stiftet', `20. desember ${STIFTET}`],
+  ['Registrert i Foretaksregisteret', '22. februar 1990'],
+  ['Forretningsadresse', `${ADRESSE}, ${POSTNR} ${POSTSTED}`],
+  ['Bransje', 'Utleie av egen eller leid fast eiendom'],
+];
+---
+<Side
+  tittel={`Om ${FIRMA} — eiendomsselskap i Oslo siden ${STIFTET}`}
+  beskrivelse="Alna Invest AS er et lite eiendomsselskap i Oslo, stiftet i 1989. Vi eier og leier ut egne eiendommer, og har egne malere og tømrere som holder byggene i stand."
+  kanonisk="/om-oss/"
+  aktiv="/om-oss/"
+  paaBilde
+  ld={[brodsmulerLd(smuler)]}
+>
+  <section class="fast">
+    <div class="fast__media"><Bilde navn="tuengen-alle1" alt="Hvitmalt trevilla i Tuengen Allé 18 i Oslo" sizes="100vw" lazy={false} prioritet /></div>
+    <div class="fast__innhold banner">
+      <div class="ramme">
+        <Smuler smuler={smuler} />
+        <p class="stikkord">Om oss</p>
+        <h1 class="sig linjer"><Linjer tekst="Et lite selskap|med lang hukommelse." /></h1>
+        <p class="banner__ingress">Alna Invest AS ble stiftet i {STIFTET} og holder til i Venåsvegen på Oslo øst. Siden den gang har vi kjøpt, satt i stand og leid ut eiendom i byen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seksjon">
+    <div class="ramme">
+      <div class="delt">
+        <div class="sig">
+          <h2>Vi eier det vi steller med.</h2>
+        </div>
+        <div class="sig sig-1" style="max-width:62ch;color:var(--dempet)">
+          <p>De fleste eiendomsselskaper kjøper håndverkertjenester i markedet. Vi har dem i huset. Malerne og tømrerne våre bruker mesteparten av tiden på våre egne bygg — og resten på oppdrag for andre.</p>
+          <p>Det høres ut som en detalj, men det forandrer hvordan et bygg blir behandlet. Når du både eier huset og betaler folkene som maler det, er det ingen som tjener på å gjøre forarbeidet raskt. Da blir det gjort ordentlig, fordi det er du selv som får regningen om fem år.</p>
+          <p>Den vanen tar vi med oss ut. Kunder som hyrer oss får den samme målestokken som vi bruker på våre egne vegger.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seksjon">
+    <div class="ramme">
+      <div class="delt delt--midt">
+        <figure class="sitat sig">
+          <blockquote>Det billigste vedlikeholdet er det som blir gjort i tide.</blockquote>
+          <figcaption>Arbeidsregelen vår, etter 35 år med egne bygg</figcaption>
+        </figure>
+        <div class="sig sig-1">
+          <p class="ingress">Vi er små nok til at du snakker med den samme personen hele veien, og har holdt på lenge nok til å ha sett hva som skjer med et bygg når noen lar være å ta det i tide.</p>
+          <ul class="hakeliste" style="margin-top:2rem">
+            <li>Egne malere og tømrere — ingen mellomledd</li>
+            <li>Én fast kontaktperson gjennom hele jobben</li>
+            <li>Skriftlige tilbud med tydelig omfang</li>
+            <li>Gratis befaring, også når svaret vårt er «vent»</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seksjon flate-1">
+    <div class="ramme">
+      <div class="delt">
+        <div class="sig">
+          <p class="stikkord">Selskapet</p>
+          <h2>Tørre fakta.</h2>
+          <p style="margin-top:1.4rem;color:var(--dempet);max-width:38ch">Opplysningene under kan du kontrollere selv i <a href={`https://virksomhet.brreg.no/nb/oppslag/enheter/${ORGNR.replaceAll(' ', '')}`} rel="noopener" style="color:var(--blaa-lys);font-weight:550">Enhetsregisteret</a>.</p>
+        </div>
+        <dl class="kontaktliste sig sig-1" style="gap:1.6rem">{fakta.map(([k, v]) => <div><dt class="kontaktliste__merkelapp">{k}</dt><dd style="margin:0;font-size:1.0625rem;font-weight:500">{v}</dd></div>)}</dl>
+      </div>
+    </div>
+  </section>
+
+  <Oppfordring />
+</Side>

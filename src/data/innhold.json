@@ -1,0 +1,231 @@
+{
+ "prosjekter": [
+  {
+   "id": "tuengen-alle-18",
+   "navn": "Tuengen Allé 18",
+   "sted": "Vinderen, Oslo",
+   "merke": "Rehabilitering",
+   "bilder": [
+    "tuengen-alle1",
+    "tuengen-alle2"
+   ],
+   "alt": [
+    "Hvitmalt bygård i to etasjer med sveitserdetaljer og nye takarker i Tuengen Allé 18 i Oslo",
+    "Tuengen Allé 18 sett fra gårdssiden, med hvitt stakittgjerde og opparbeidet hage"
+   ],
+   "tekst": "En eldre trevilla på Vinderen der detaljene er tatt vare på framfor å bli forenklet bort. Panel, listverk og vinduer er satt i stand og malt om, og takarkene er kledd i mørk plate som holder mot vær fra vest."
+  },
+  {
+   "id": "liljeveien-17",
+   "navn": "Liljeveien 17",
+   "sted": "Oslo",
+   "merke": "Fasade og maling",
+   "bilder": [
+    "liljeveien-17a",
+    "liljeveien-17b"
+   ],
+   "alt": [
+    "Hvitmalt tomannsbolig i tre etasjer i Liljeveien 17 i Oslo, med to inngangsdører i rødbrun farge",
+    "Liljeveien 17 sett fra hagesiden, med innglasset balkong og pergola over terrassen"
+   ],
+   "tekst": "Tomannsbolig med to innganger og balkong mot hagen. Fasaden er skrapt, grunnet og malt, og de rødbrune dørene er beholdt som byggets eneste fargeinnslag mot alt det hvite."
+  },
+  {
+   "id": "venasvegen-26a",
+   "navn": "Venåsvegen 26A",
+   "sted": "Oslo",
+   "merke": "Utleiebygg",
+   "bilder": [
+    "venasveien26a-1",
+    "venasveien26a-2"
+   ],
+   "alt": [
+    "Grått og hvitt leilighetsbygg i tre etasjer med gjennomgående svalganger i Venåsvegen 26A i Oslo",
+    "Venåsvegen 26A sett fra baksiden, med utvendig trapp opp til inngangene i andre etasje"
+   ],
+   "tekst": "Byggets egen adresse er også selskapets. Her ligger flere av utleieboligene våre, med svalganger mot sør og egne innganger til hver enhet — enkelt å holde ved like, og enkelt å bo i."
+  },
+  {
+   "id": "liljeveien-19",
+   "navn": "Liljeveien 19",
+   "sted": "Oslo",
+   "merke": "Puss og maling",
+   "bilder": [
+    "liljeveien-19",
+    "liljeveien-19-del2"
+   ],
+   "alt": [
+    "Hvit pusset enebolig i to etasjer med mørkt tegltak og smijernsrekkverk i Liljeveien 19 i Oslo",
+    "Liljeveien 19 sett fra terrassesiden, med overbygget uteplass i andre etasje"
+   ],
+   "tekst": "Pusset bolig der overflaten er hovedsaken. Sprekker er reparert før maling, slik at det hvite blir liggende jevnt — også der veggen møter grunnmuren."
+  },
+  {
+   "id": "liljeveien-1-bc",
+   "navn": "Liljeveien 1 B–C",
+   "sted": "Oslo",
+   "merke": "Rekkehus",
+   "bilder": [
+    "liljeveien-1bc1",
+    "liljeveien-1bc2",
+    "liljeveien-1bc3",
+    "liljeveien-1bc4"
+   ],
+   "alt": [
+    "Rekkehus i to etasjer med grå liggende kledning og teglforblendede felt i Liljeveien 1 B–C i Oslo",
+    "Liljeveien 1 B–C sett langs rekka, med gjennomgående vindusbånd i begge etasjer",
+    "Fasadedetalj fra Liljeveien 1 B–C med stående kledning og inngangsparti",
+    "Liljeveien 1 B–C med hageside og terrasse foran stuevinduene"
+   ],
+   "tekst": "Rekkehus fra en tid da vindusbånd og kledning ble tegnet som ett. Arbeidet her handler om å holde uttrykket samlet over flere enheter — samme farge, samme detalj, hele rekka gjennom."
+  }
+ ],
+ "tjenester": {
+  "eiendomsutleie": {
+   "mappe": "eiendomsutleie",
+   "tittel": "Eiendomsutleie i Oslo | Alna Invest AS",
+   "h1": "Eiendomsutleie i Oslo",
+   "beskrivelse": "Vi eier og forvalter egne utleieboliger i Oslo. Ryddige leieforhold, rask respons og vedlikehold utført av egne håndverkere. Ta kontakt om ledige boliger.",
+   "stikk": "Vår hovedvirksomhet",
+   "banner_bilde": "venasveien26a-1",
+   "banner_alt": "Leilighetsbygg med svalganger i Venåsvegen 26A i Oslo, eid og driftet av Alna Invest AS",
+   "ingress": "Vi eier boligene vi leier ut, og vi vedlikeholder dem selv. Det gir leietakerne våre det de fleste savner hos en utleier: én å ringe, og noen som faktisk kommer.",
+   "listetittel": "En huseier som har håndverkerne sine på laget.",
+   "brodtekst": [
+    "Utleie av egen eiendom er kjernen i Alna Invest, og har vært det siden selskapet ble stiftet i 1989. Vi kjøper bygg vi tror på, setter dem i stand, og beholder dem.",
+    "Forskjellen på oss og en ren utleier er at vi ikke må ut i markedet for å få gjort noe. Malerne og tømrerne er våre egne. Når et vindu må skiftes eller en vegg må males, settes det opp — det havner ikke i kø bak et innhentet tilbud.",
+    "Det gjør også at byggene våre eldes langsommere. Små ting blir tatt mens de er små, og det er billigere for alle."
+   ],
+   "punkter": [
+    "Boliger vi eier selv, ikke formidler",
+    "Vedlikehold utført av egne håndverkere",
+    "Én fast kontaktperson gjennom leieforholdet",
+    "Skriftlige leiekontrakter etter husleieloven",
+    "Rask respons når noe må utbedres",
+    "Løpende oppgradering av bygg og fellesarealer"
+   ],
+   "figurbilde": "venasveien26a-2",
+   "figuralt": "Baksiden av Venåsvegen 26A i Oslo, med utvendige trapper opp til inngangene",
+   "figurtekst": "Venåsvegen 26A &middot; utleiebygg i egen portefølje",
+   "faq": [
+    [
+     "Har dere ledige leiligheter nå?",
+     "Det varierer gjennom året. Send en e-post til <a href=\"mailto:eiendom@alnainvest.no\">eiendom@alnainvest.no</a> med litt om hva du ser etter, så sier vi fra om vi har noe ledig eller noe på vei ut."
+    ],
+    [
+     "Hvor ligger boligene deres?",
+     "I Oslo. Flere av dem ligger i Venåsvegen og Liljeveien — se <a href=\"/prosjekter/\">prosjektsiden</a> for bilder av byggene."
+    ],
+    [
+     "Hvem tar seg av vedlikeholdet?",
+     "Det gjør vi, med egne malere og tømrere. Du melder fra til oss, og vi ordner det — du skal ikke måtte finne håndverker selv."
+    ],
+    [
+     "Leier dere ut næringslokaler også?",
+     "Selskapets formål omfatter utleie av både boliger og lokaler. Ta kontakt og fortell hva du trenger, så sier vi ærlig fra om vi har noe som passer."
+    ]
+   ],
+   "tjenestenavn": "Eiendomsutleie",
+   "tjenestetype": "Utleie av bolig og lokaler"
+  },
+  "malerarbeid": {
+   "mappe": "malerarbeid",
+   "tittel": "Maler i Oslo — malerarbeid ute og inne | Alna Invest AS",
+   "h1": "Malerarbeid i Oslo",
+   "beskrivelse": "Erfarne malere i Oslo. Vi tar utvendig og innvendig maling, tapetsering og rehabilitering for boliger, sameier og næringsbygg. Gratis befaring.",
+   "stikk": "Malertjenester",
+   "banner_bilde": "liljeveien-17b",
+   "banner_alt": "Nymalt hvit trefasade med balkong og pergola i Liljeveien 17 i Oslo, malt av Alna Invest AS",
+   "ingress": "Vi tar alt av maleroppdrag — fra ett rom til hele fasaden, for private, sameier og næringsbygg. Kom med jobben, så kommer vi på befaring.",
+   "listetittel": "Fra ett rom til hele fasaden.",
+   "brodtekst": [
+    "Malerteamet vårt er lite og fast. Det betyr at det er de samme folkene som kommer tilbake dag to, og at du slipper å forklare jobben på nytt hver morgen.",
+    "Vi jobber mye på eldre bygg, og har lært hvor de ryker: overganger, vannbrett, vindusomramminger og alt som står mot vær fra vest. Der bruker vi tiden.",
+    "Du får et skriftlig tilbud med tydelig omfang før vi setter i gang, og vi går over arbeidet sammen med deg før vi rydder opp og drar."
+   ],
+   "punkter": [
+    "Utvendig og innvendig malerarbeid",
+    "Privatboliger",
+    "Nybygg og rehabilitering",
+    "Tapetsering",
+    "Næringsbygg og boligsameier",
+    "Reparasjoner og punktutbedring"
+   ],
+   "figurbilde": "liljeveien-19-del2",
+   "figuralt": "Pusset og hvitmalt fasade på Liljeveien 19 i Oslo, sett fra terrassesiden",
+   "figurtekst": "Liljeveien 19 &middot; puss reparert før maling",
+   "faq": [
+    [
+     "Hva koster det å male huset?",
+     "Det avhenger av flate, tilstand og hvor mye forarbeid som må til. Derfor gjetter vi ikke over telefon — vi kommer på gratis befaring og gir deg et skriftlig tilbud du kan regne på."
+    ],
+    [
+     "Kan dere male om vinteren?",
+     "Innvendig, ja, hele året. Utvendig maling er væravhengig, og vi maler ikke når underlaget er for kaldt eller fuktig til at malingen fester. Da sier vi heller fra og setter jobben til våren."
+    ],
+    [
+     "Tapetserer dere også?",
+     "Ja. Tapetsering er en del av det vi gjør, både i private boliger og i fellesarealer."
+    ],
+    [
+     "Tar dere oppdrag for boligsameier?",
+     "Ja, både trappeoppganger, fellesarealer og hele fasader. Vi er vant til å forholde oss til styrer og til å levere tilbud som kan legges fram på et årsmøte."
+    ],
+    [
+     "Hva om det er råte under malingen?",
+     "Da sier vi fra før vi maler over det. Vi har egne tømrere, så utbedringen kan tas i samme runde uten at du må hente inn noen andre."
+    ]
+   ],
+   "tjenestenavn": "Malerarbeid",
+   "tjenestetype": "Malerarbeid, tapetsering og fasaderehabilitering",
+   "ekstra": "<section class=\"seksjon\">\n<div class=\"ramme\">\n<div class=\"delt delt--midt\">\n<div class=\"sig\">\n<p class=\"stikkord\">Utvendig maling</p>\n<h2>Forarbeidet er jobben. Malingen er bare siste strøk.</h2>\n</div>\n<div class=\"sig sig-1\">\n<p class=\"ingress\">En fasade som flasser to år etter at den ble malt, ble som regel ikke malt feil — den ble forberedt for dårlig. Vi skraper, vasker, reparerer og grunner før vi i det hele tatt åpner en boks toppstrøk.</p>\n<p style=\"margin-top:1.2rem;color:rgba(255,255,255,.66);max-width:52ch\">Er det råte i panelet, sier vi fra og bytter det. Vi har tømrere i samme hus, så det trenger ikke bli en egen sak.</p>\n</div>\n</div>\n</div>\n</section>"
+  },
+  "tomrerarbeid": {
+   "mappe": "tomrerarbeid",
+   "tittel": "Tømrer i Oslo — nybygg og renovering | Alna Invest AS",
+   "h1": "Tømrerarbeid i Oslo",
+   "beskrivelse": "Tømrere i Oslo for nybygg, tilbygg og renovering. Vi tar hele jobben, fra befaring og skriftlig tilbud til ferdig overlevert. Gratis befaring.",
+   "stikk": "Tømrertjenester",
+   "banner_bilde": "tuengen-alle2",
+   "banner_alt": "Trevilla i Tuengen Allé 18 i Oslo med nye takarker og istandsatt panel",
+   "ingress": "Å bygge nytt er én ting. Å bygge videre på noe som allerede står, er en annen — der må man lese bygget først. Vi gjør begge deler.",
+   "listetittel": "Nybygg og renovering, med respekt for det som står.",
+   "brodtekst": [
+    "Vi har gjort begge deler i mange år, på alt fra eneboliger til leilighetsbygg — og på våre egne bygg, der vi selv får regningen hvis noe gjøres for raskt.",
+    "I eldre hus er sjelden noe helt i lodd og vater. Vi tilpasser oss huset i stedet for å tvinge huset inn i standardmål, og det er som regel det som gjør at resultatet ser riktig ut når det er ferdig.",
+    "Skal det males etterpå, tar vi det også. Malerne og tømrerne våre jobber i samme selskap, og det sparer deg for både ventetid og koordinering."
+   ],
+   "punkter": [
+    "Nybygg",
+    "Tilbygg og påbygg",
+    "Renovering av eksisterende bygg",
+    "Fasade, kledning og vinduer",
+    "Terrasser, trapper og rekkverk",
+    "Utbedring av råte og fuktskader"
+   ],
+   "figurbilde": "tuengen-alle1",
+   "figuralt": "Tuengen Allé 18 i Oslo, hvitmalt trevilla med nye takarker sett fra veien",
+   "figurtekst": "Tuengen Allé 18 &middot; rehabilitering",
+   "faq": [
+    [
+     "Tar dere hele jobben, eller bare tømrerdelen?",
+     "Vi tar gjerne hele. Tømrerarbeidet er kjernen, og malingen kan følge rett etter med våre egne malere. Trengs det andre fag, sier vi fra om det i tilbudet."
+    ],
+    [
+     "Hvor store jobber tar dere?",
+     "Vi er et lite selskap og tar oppdrag deretter — fra enkeltstående utbedringer til full renovering av en bolig. Ring og beskriv jobben, så sier vi ærlig fra om den passer for oss."
+    ],
+    [
+     "Kan dere hjelpe med å finne ut hva som må gjøres?",
+     "Ja. Det er ofte det befaringen handler om. Vi ser på bygget, sier hva vi mener bør prioriteres, og hva som godt kan vente et år eller to."
+    ],
+    [
+     "Trenger jeg å søke kommunen?",
+     "Det kommer an på tiltaket. Vi sier fra hva vi ser av søknadsplikt på befaringen, men selve søknadsbehandlingen må du avklare med Plan- og bygningsetaten i Oslo kommune."
+    ]
+   ],
+   "tjenestenavn": "Tømrerarbeid",
+   "tjenestetype": "Tømrerarbeid, nybygg og renovering"
+  }
+ }
+}

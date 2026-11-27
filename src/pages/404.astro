@@ -1,0 +1,47 @@
+---
+import Side from '../layouts/Side.astro';
+import Bilde from '../components/Bilde.astro';
+import Ikon from '../components/Ikon.astro';
+import { FIRMA, TLF_URI, TLF_VIS } from '../data/firma.mjs';
+
+const kort = [
+  ['/eiendomsutleie/', 'Eiendomsutleie', 'Boliger vi eier og leier ut i Oslo.', 'venasveien26a-1', 'Utleiebygg i Venåsvegen 26A i Oslo'],
+  ['/malerarbeid/', 'Malerarbeid', 'Utvendig og innvendig maling, tapetsering og rehabilitering.', 'liljeveien-17b', 'Nymalt hvit trefasade i Liljeveien 17 i Oslo'],
+  ['/tomrerarbeid/', 'Tømrerarbeid', 'Nybygg, tilbygg og renovering av eksisterende bygg.', 'tuengen-alle2', 'Trevilla i Tuengen Allé 18 i Oslo'],
+];
+---
+<Side
+  tittel={`Siden finnes ikke | ${FIRMA}`}
+  beskrivelse={`Siden du leter etter finnes ikke. Gå til forsiden for å se hva ${FIRMA} gjør av maler-, tømrer- og utleiearbeid i Oslo — eller ring ${TLF_VIS}.`}
+  kanonisk="/404.html"
+>
+  <section class="fast"><div class="fast__innhold banner" style="padding-bottom:clamp(3rem,7vw,6rem)">
+    <div class="ramme">
+      <p class="stikkord">Feil 404</p>
+      <h1>Denne siden finnes ikke.</h1>
+      <p>Lenken kan være gammel, eller så har vi flyttet på noe. Prøv en av veiene under — eller ring oss, det går som regel raskest.</p>
+      <div class="knapperad">
+        <a class="knapp knapp--messing" href="/">Til forsiden <Ikon navn="pil" /></a>
+        <a class="knapp knapp--tom" href={`tel:${TLF_URI}`}><Ikon navn="tlf" />{TLF_VIS}</a>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="seksjon">
+    <div class="ramme">
+      <div class="kortrad kortrad--3">
+        {kort.map(([url, tittel, tekst, bilde, alt], i) => (
+          <article class={`kort sig sig-${i + 1}`}>
+            <div class="kort__bilde"><Bilde navn={bilde} alt={alt} sizes="(min-width: 720px) 33vw, 92vw" /></div>
+            <div class="kort__tekst">
+              <h3><a class="kort__lenke" href={url}>{tittel}</a></h3>
+              <p>{tekst}</p>
+              <span class="pil">Les mer <Ikon navn="pil" /></span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Side>

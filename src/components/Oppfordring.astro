@@ -1,0 +1,23 @@
+---
+import Ikon from './Ikon.astro';
+import { TLF_URI, TLF_VIS } from '../data/firma.mjs';
+
+const {
+  tittel = 'Kom og se på jobben — det koster ingenting.',
+  tekst = 'Vi tar befaringen der jobben skal gjøres, og gir deg et skriftlig tilbud du kan regne på i fred.',
+} = Astro.props;
+---
+<section class="oppfordring seksjon">
+  <div class="ramme">
+    <div class="delt delt--midt">
+      <div class="sig"><h2>{tittel}</h2></div>
+      <div class="sig sig-1">
+        <p>{tekst}</p>
+        <div class="knapperad">
+          <a class="knapp" href="/kontakt/">Be om befaring <Ikon navn="pil" /></a>
+          <a class="knapp knapp--tom" href={`tel:${TLF_URI}`}><Ikon navn="tlf" />{TLF_VIS}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

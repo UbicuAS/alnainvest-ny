@@ -2,12 +2,15 @@
 
 Ny nettside for **Alna Invest AS** (org.nr. 954 976 262), laget av Ubicu AS.
 
-**Forhåndsvisning:** https://alnainvest.ubicu.cloud/ (GitHub Pages, deploy fra `main`)
+**Forhåndsvisning:** https://alnainvest.ubicu.cloud/ (GitHub Pages, bygges fra `main`)
 **Kundens side i drift:** https://www.alnainvest.no/ — **ikke rørt.**
 
-Siden er ren, statisk HTML. Ingen rammeverk, ingen byggeverktøykjede å holde i
-live, ingen `node_modules`. Det eneste byggesteget er `bygg.py`, og det er der
-fordi ni sider deler samme topp- og bunnfelt — se «Hvorfor et byggesteg» under.
+Bygget med **Astro** (fra 27. nov 2026, Marius: Astro på alle nettsider).
+Resultatet er fortsatt ren statisk HTML i `dist/`. Før det var byggesteget
+`bygg.py`, som finnes i historikken. Astro-utgaven ble kontrollert mot den:
+alle ni sidene er like i tagger, attributter og tekst, både i forhåndsvisning
+og med bryteren av, og `robots.txt`, `sitemap.xml` og `site.webmanifest` er
+like.
 
 ---
 
@@ -18,7 +21,7 @@ kundens side i drift. Innholdet er nesten identisk med dagens `alnainvest.no`,
 og to like sider konkurrerer om de samme søkeordene — til skade for kundens
 egen synlighet.
 
-Alt dette styres av **`FORHANDSVISNING`** øverst i `bygg.py`. Den slår av og på
+Alt dette styres av **`FORHANDSVISNING`** i `src/data/firma.mjs`. Den slår av og på
 fire ting samtidig:
 
 | # | Sperre | Hvor det havner |
@@ -33,9 +36,9 @@ I tillegg bytter den **domenet** som brukes i `canonical`, `og:url`,
 
 ### Den dagen kunden godkjenner
 
-1. `FORHANDSVISNING = False` i `bygg.py`
-2. `python3 bygg.py`
-3. Legg filene ut på `alnainvest.no` — se «Utlegging på kundens domene»
+1. `FORHANDSVISNING = false` i `src/data/firma.mjs`
+2. `npm run build`
+3. Legg `dist/` ut på `alnainvest.no` — se «Utlegging på kundens domene»
 4. Fjern DNS-oppføringen for `alnainvest.ubicu.cloud`, så forhåndsvisningen
    ikke blir liggende åpen etter lansering
 
@@ -43,18 +46,28 @@ I tillegg bytter den **domenet** som brukes i `canonical`, `og:url`,
 
 ## Bygge
 
+Krever Node 22.12 eller nyere.
+
 ```bash
-python3 bygg.py
+npm ci
+npm run build
 ```
 
 Skriver `index.html`, de åtte undersidene, `404.html`, `sitemap.xml`,
-`robots.txt` og `site.webmanifest`. Tar under ett sekund. Krever Python 3 og
-Pillow (`pip install pillow`) — Pillow brukes til å lese bildemål så `srcset`
-og `width`/`height` blir riktige.
+`robots.txt` og `site.webmanifest` til `dist/`, sammen med alt i `public/`.
+Bildemålene til `srcset` og `width`/`height` leses rett fra webp-filene.
+
+**Bygg ikke på `Z:`.** `node_modules` er ca. 140 MB og hører ikke hjemme på
+delingen. Bygg i en kopi på `C:`, og kopier `dist/` tilbake hit (den er
+ignorert av git) når du vil se den i den lokale forhåndsvisningen.
+
+`.github/workflows/pages.yml` bygger og legger `dist/` ut på GitHub Pages ved
+hver push til `main`. Pages må stå på kilden **«GitHub Actions»** (før Astro
+var kilden `main`-branchen direkte).
 
 ### Stilark og skript får innholdshash
 
-`bygg.py` lenker dem som `/css/stil.css?v=<hash>`, der hashen er de ti første
+Bygget (`src/lib/filer.mjs`) lenker dem som `/css/stil.css?v=<hash>`, der hashen er de ti første
 tegnene av en SHA-256 over filas innhold.
 
 **Uten dette viser nettleseren en gammel kopi etter en endring.** GitHub Pages
@@ -70,8 +83,9 @@ innholdet er likt.
 
 Ni sider deler samme toppfelt, mobilmeny og bunnfelt. Håndskrevet ville det
 betydd ni kopier av ~120 linjer som driver fra hverandre ved første endring.
-`bygg.py` holder dem identiske, og **all tekst på nettstedet ligger i den ene
-fila** — det er lettere å redigere enn å lete gjennom ni HTML-filer.
+Sidemalen `src/layouts/Side.astro` holder dem identiske. Tekstene til de tre
+tjenestesidene og prosjektene ligger i `src/data/innhold.json`; resten står i
+sidene under `src/pages/`.
 
 Resultatet er ren statisk HTML. Ingenting av dette trengs for å *vise* siden;
 et webhotell med bare filservering holder.
@@ -84,21 +98,21 @@ server med `--directory` inn på `Z:` åpne filhåndtak mot en ustabil SMB-delin
 og det er dét som har ødelagt Claude-installasjonen på PC-en gjentatte ganger.
 
 **På PC:** start `alnainvest` fra `.claude/launch.json` (port 8743).
-`preview.py` kopierer til `C:\Ubicu\preview\alnainvest` og serverer derfra.
-Kopieringen skjer automatisk ved oppstart.
+`preview.py` kopierer `dist/` til `C:\Ubicu\preview\alnainvest` og serverer
+derfra. Kopieringen skjer automatisk ved oppstart.
 
 **På Mac:** oppdater kopien først, og start så `alnainvest-mac` (samme port):
 
 ```bash
 rsync -a --delete --exclude='.git' --exclude='._*' --exclude='.DS_Store' \
-  /Volumes/claude/nettside-Roar/alnainvest.no/ "$HOME/Ubicu/preview/alnainvest/"
+  /Volumes/claude/nettside-Roar/alnainvest.no/dist/ "$HOME/Ubicu/preview/alnainvest/"
 ```
 
 Kopieringen ligger utenfor serveren på Mac fordi den startede prosessen ikke får
 lese `/Volumes/claude` i det hele tatt. Det betyr også at den strukturelt ikke
 *kan* røre delingen.
 
-Kopien er statisk. Har du kjørt `bygg.py`, må du kjøre `rsync` på nytt (eller
+Kopien er statisk. Har du bygget på nytt, må du kjøre `rsync` på nytt (eller
 `preview.py alnainvest --bare-kopier` på PC) før du ser endringen.
 
 ---
@@ -106,16 +120,21 @@ Kopien er statisk. Har du kjørt `bygg.py`, må du kjøre `rsync` på nytt (elle
 ## Filer
 
 ```
-bygg.py                     all tekst, metabeskrivelser og strukturerte data
-css/stil.css                hele stilarket, med designtokens øverst
-js/side.js                  meny, innsig ved rulling, telleverk, skjema
-skjema.php                  kontaktskjemaet (PHP, kjører ikke på GitHub Pages)
+src/data/firma.mjs          firmaopplysninger, navigasjon og bryteren
+src/data/innhold.json       tjenestesidene og prosjektene
+src/data/strukturert.mjs    strukturerte data (JSON-LD)
+src/layouts/Side.astro      <head>, toppfelt, mobilmeny, bunn og stripen
+src/components/             logo, bilde, indeksrad, spørsmål, oppfordring …
+src/pages/                  sidene, robots.txt, sitemap.xml, site.webmanifest
+public/css/stil.css         hele stilarket, med designtokens øverst
+public/js/side.js           meny, innsig ved rulling, telleverk, skjema
+public/skjema.php           kontaktskjemaet (PHP, kjører ikke på GitHub Pages)
 skjema-config.eksempel.php  mal for konfigurasjonen som ligger utenfor webroten
-fonter/                     Fraunces + Schibsted Grotesk, selvhostet
-merkevare/                  logo, favicon, delebilde
-bilder/                     foto, med webp-varianter i tre bredder
-CNAME                       holder på alnainvest.ubicu.cloud
-.nojekyll                   slår av Jekyll-behandling på GitHub Pages
+public/fonter/              Fraunces + Schibsted Grotesk, selvhostet
+public/merkevare/           logo, favicon, delebilde
+public/bilder/              foto, med webp-varianter i tre bredder
+public/CNAME                holder på alnainvest.ubicu.cloud
+public/.nojekyll            slår av Jekyll-behandling på GitHub Pages
 ```
 
 **`CNAME` og `.nojekyll` er lette å slette i vanvare.** Forsvinner `CNAME`,
@@ -221,7 +240,7 @@ dem korte — det er derfor heltetittelen er delt i tre linjer og ikke én lang.
 | **Fastlåst bakgrunnsbilde** | `.fast` | `clip-path: inset(0)` på forelderen gjør at `position: fixed`-barn fester seg til den. `background-attachment: fixed` er ødelagt på iOS. |
 | **Overlappende panel** | `.overlapp` | Negativ toppmarg + `z-index`. Panelet sklir opp over det fastlåste bildet — det er dét som gir dybde. |
 | **Redaksjonell indeks** | `.indeks` | Nummerert tabell med hårstreker, og et bilde som følger musa. Informasjonsbærende, ikke dekor — derfor eldes den ikke som en effekt. |
-| **Linjevis avdekking** | `.linje` | 110 %, ikke 100 % — 100 % etterlater en hårfin flis av underlengdene som leser som en feil. Linjedelingen skjer i `bygg.py`, ikke i JavaScript, så teksten står ferdig brutt uten skript. |
+| **Linjevis avdekking** | `.linje` | 110 %, ikke 100 % — 100 % etterlater en hårfin flis av underlengdene som leser som en feil. Linjedelingen skjer i bygget (`Linjer.astro`), ikke i JavaScript, så teksten står ferdig brutt uten skript. |
 | **Kornstruktur** | `body::after` | Statisk SVG-støy på 4 %, `soft-light`. Animert korn ville malt om hele skjermen 60 ganger i sekundet uten at noen ser det. |
 | **Vannrett galleri** | `.galleri` | `scroll-snap`, ikke «pin and pan». Scroll-kapring ødelegger søk-i-side og tastaturnavigasjon. |
 | **Sideoverganger** | `@view-transition` | Rent additivt. Nettlesere uten støtte navigerer som før. |
@@ -382,7 +401,7 @@ verifisert på serversiden, og til slutt innholdsvalidering.
 1. `skjema-config.php` kopiert til **ett nivå over webroten** på webhotellet,
    med ekte verdier. Mal: `skjema-config.eksempel.php`.
 2. Turnstile-nøkkelpar fra Cloudflare. Den hemmelige nøkkelen i konfigurasjonen,
-   nettstedsnøkkelen inn der det står `TURNSTILE_SITEKEY` i `bygg.py`.
+   nettstedsnøkkelen inn der det står `TURNSTILE_SITEKEY` i `src/pages/kontakt.astro`.
 3. En avsenderadresse på `alnainvest.no` (f.eks. `nettside@alnainvest.no`), ellers
    ryker SPF og meldingene havner i søppelpost.
 
@@ -434,5 +453,6 @@ Når kunden har godkjent: se skillen `statisk-side-pa-webhotell` for
 framgangsmåten — kartlegging av hostingen, generalprøve i undermappe, backup,
 filbytte og rullback på under et minutt, uten å røre DNS eller e-post.
 
-Det som skal legges ut er alt i denne mappa **unntatt** `bygg.py`, `README.md`,
-`CNAME`, `.nojekyll`, `.gitignore` og `skjema-config.eksempel.php`.
+Det som skal legges ut er innholdet i `dist/` etter et bygg med
+`FORHANDSVISNING = false`, **unntatt** `CNAME` og `.nojekyll` (de hører til
+GitHub Pages).

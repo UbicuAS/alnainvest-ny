@@ -1,0 +1,20 @@
+---
+import { varianter } from '../lib/filer.mjs';
+
+interface Props { navn: string; alt: string; sizes: string; klasse?: string; lazy?: boolean; prioritet?: boolean }
+const { navn, alt, sizes, klasse, lazy = true, prioritet = false } = Astro.props;
+const kilder = varianter(navn);
+const [b, src, h] = kilder.at(-1);
+---
+<img
+  class={klasse || undefined}
+  src={src}
+  srcset={kilder.map(([bredde, u]) => `${u} ${bredde}w`).join(', ')}
+  sizes={sizes}
+  width={b}
+  height={h}
+  alt={alt}
+  fetchpriority={prioritet ? 'high' : undefined}
+  loading={!prioritet && lazy ? 'lazy' : undefined}
+  decoding={prioritet || lazy ? 'async' : undefined}
+>

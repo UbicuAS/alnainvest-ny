@@ -1,0 +1,5 @@
+---
+// par: [[spørsmål, svar som HTML]]
+const { par } = Astro.props;
+---
+<div class="sporsmaal">{par.map(([sp, sv]) => <details><summary>{sp}</summary><div class="sporsmaal__svar" set:html={sv} /></details>)}</div>

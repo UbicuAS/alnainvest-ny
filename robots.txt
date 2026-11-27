@@ -1,4 +1,0 @@
-# Forhåndsvisning for kundegodkjenning — skal ikke indekseres.
-# Den offentlige siden er https://www.alnainvest.no
-User-agent: *
-Disallow: /

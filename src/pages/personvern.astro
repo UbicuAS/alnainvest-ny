@@ -1,0 +1,47 @@
+---
+import Side from '../layouts/Side.astro';
+import Smuler from '../components/Smuler.astro';
+import { ADRESSE, EPOST, FIRMA, ORGNR, POSTNR, POSTSTED, TLF_URI, TLF_VIS } from '../data/firma.mjs';
+import { brodsmulerLd } from '../data/strukturert.mjs';
+
+const smuler = [['/', 'Forside'], ['/personvern/', 'Personvern']];
+const avsnitt = [
+  ['Hvem er behandlingsansvarlig?',
+    `<p>${FIRMA}, org.nr. ${ORGNR}, ${ADRESSE}, ${POSTNR} ${POSTSTED}, er ansvarlig for behandlingen av personopplysninger på dette nettstedet. Du når oss på <a href="mailto:${EPOST}">${EPOST}</a> eller <a href="tel:${TLF_URI}">${TLF_VIS}</a>.</p>`],
+  ['Hvilke opplysninger samler vi inn?',
+    '<p>Sender du inn kontaktskjemaet, lagrer og videresender vi navn, e-post, eventuelt telefonnummer og innholdet i meldingen din. Vi ber ikke om andre opplysninger, og du skal ikke sende oss sensitive personopplysninger via skjemaet.</p><p>Nettstedet bruker ingen analyseverktøy, ingen markedsføringsskript og ingen informasjonskapsler for sporing. Fontene er lagret på vår egen server, slik at nettleseren din ikke kontakter noen tredjepart når du leser sidene.</p>'],
+  ['Hvorfor behandler vi dem?',
+    '<p>Vi bruker opplysningene utelukkende til å svare på henvendelsen din og eventuelt følge den opp med et tilbud. Behandlingsgrunnlaget er personvernforordningen artikkel 6 nr. 1 bokstav b — tiltak før en avtale inngås — og bokstav f, vår berettigede interesse i å besvare henvendelser.</p>'],
+  ['Bot-beskyttelse',
+    '<p>For å hindre at skjemaet misbrukes av roboter, bruker vi Cloudflare Turnstile. Tjenesten mottar IP-adressen din og tekniske opplysninger om nettleseren for å avgjøre om innsendingen er reell. Turnstile bruker ikke opplysningene til å profilere deg eller vise deg reklame.</p>'],
+  ['Hvor lenge lagrer vi dem?',
+    '<p>Henvendelser som ikke fører til et oppdrag, sletter vi normalt innen tolv måneder. Blir det et oppdrag, oppbevarer vi det som følger av bokføringsloven.</p>'],
+  ['Deler vi opplysninger med andre?',
+    '<p>Nei, ut over det som er teknisk nødvendig for å drifte nettstedet og e-posten vår. Vi selger ikke opplysninger, og vi bruker dem ikke til markedsføring.</p>'],
+  ['Rettighetene dine',
+    `<p>Du har rett til innsyn i opplysningene vi har om deg, til å få dem rettet eller slettet, og til å protestere mot behandlingen. Ta kontakt på <a href="mailto:${EPOST}">${EPOST}</a>, så ordner vi det.</p><p>Mener du at vi behandler opplysninger i strid med regelverket, kan du klage til <a href="https://www.datatilsynet.no" rel="noopener">Datatilsynet</a>.</p>`],
+];
+---
+<Side
+  tittel={`Personvernerklæring | ${FIRMA}`}
+  beskrivelse="Slik behandler Alna Invest AS personopplysninger fra kontaktskjemaet. Ingen sporing, ingen analyseverktøy, ingen deling med tredjeparter."
+  kanonisk="/personvern/"
+  ld={[brodsmulerLd(smuler)]}
+>
+  <section class="fast"><div class="fast__innhold banner" style="padding-bottom:clamp(2.5rem,5vw,4rem)">
+    <div class="ramme">
+      <Smuler smuler={smuler} />
+      <p class="stikkord">Personvern</p>
+      <h1>Personvernerklæring</h1>
+      <p class="banner__ingress">Kort fortalt: vi samler inn så lite som mulig, bruker det bare til å svare deg, og sporer deg ikke.</p>
+    </div>
+  </div>
+  </section>
+
+  <section class="seksjon">
+    <div class="ramme" style="max-width:900px">
+      {avsnitt.map(([t, b]) => <div class="sig" style="margin-bottom:2.75rem"><h2 style="font-family:var(--sans);font-size:1.3125rem;font-weight:600;margin-bottom:.9rem">{t}</h2><div style="color:var(--dempet);max-width:68ch" set:html={b} /></div>)}
+      <p class="liten">Sist oppdatert 21. august 2026.</p>
+    </div>
+  </section>
+</Side>

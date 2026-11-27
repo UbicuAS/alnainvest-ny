@@ -1,0 +1,14 @@
+---
+// Én rad i den redaksjonelle indeksen — nummer, navn, type, sted.
+import Bilde from './Bilde.astro';
+import Ikon from './Ikon.astro';
+const { url, nr, navn, type, sted, bilde, alt, mini = true } = Astro.props;
+---
+<a class="indeks__rad" href={url}>
+  <span class="indeks__nr">{nr}</span>
+  <span class="indeks__navn">{navn}</span>
+  <span class="indeks__type">{type}</span>
+  <span class="indeks__sted">{sted}</span>
+  <span class="indeks__pil"><Ikon navn="pil" /></span>
+  {mini && <span class="indeks__miniatyr"><Bilde navn={bilde} alt={alt} sizes="92vw" /></span>}
+</a>

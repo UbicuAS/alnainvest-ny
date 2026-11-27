@@ -1,0 +1,10 @@
+---
+import { FIRMA } from '../data/firma.mjs';
+import { ordmerke } from '../lib/filer.mjs';
+
+interface Props { etikett?: string }
+const { etikett = 'Alna Invest AS — til forsiden' } = Astro.props;
+const A_UT = 'M32 5 L60 61 L47.5 61 L32 30.5 L16.5 61 L4 61 Z';
+const A_HOYRE = 'M32 5 L60 61 L47.5 61 L32 30.5 Z';
+---
+<a class="logo" href="/" aria-label={etikett}><svg viewBox="0 0 381.41 64" width="381" height="64" role="img" aria-label={FIRMA} focusable="false"><path d={A_UT} fill="var(--logo-merke)"/><path d={A_HOYRE} fill="var(--logo-plan)" opacity="var(--logo-plan-op)"/><rect x="19.4" y="45.2" width="25.2" height="6.6" fill="var(--logo-merke)"/><rect x="32" y="45.2" width="12.6" height="6.6" fill="var(--logo-plan)" opacity="var(--logo-plan-op)"/><Fragment set:html={ordmerke()} /></svg></a>

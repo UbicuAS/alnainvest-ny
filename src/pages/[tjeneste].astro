@@ -1,0 +1,79 @@
+---
+// Eiendomsutleie, malerarbeid og tømrerarbeid. Tekstene ligger i src/data/innhold.json.
+import Side from '../layouts/Side.astro';
+import Bilde from '../components/Bilde.astro';
+import Ikon from '../components/Ikon.astro';
+import Linjer from '../components/Linjer.astro';
+import Oppfordring from '../components/Oppfordring.astro';
+import Smuler from '../components/Smuler.astro';
+import Sporsmaal from '../components/Sporsmaal.astro';
+import { TLF_URI, TLF_VIS } from '../data/firma.mjs';
+import { brodsmulerLd, faqLd, tjenesteLd } from '../data/strukturert.mjs';
+import { tjenester } from '../data/innhold.json';
+
+export function getStaticPaths() {
+  return Object.values(tjenester).map((t) => ({ params: { tjeneste: t.mappe }, props: { t } }));
+}
+
+const { t } = Astro.props;
+const url = `/${t.mappe}/`;
+const smuler = [['/', 'Forside'], [url, t.h1]];
+---
+<Side
+  tittel={t.tittel}
+  beskrivelse={t.beskrivelse}
+  kanonisk={url}
+  aktiv={url}
+  paaBilde
+  ld={[brodsmulerLd(smuler), tjenesteLd(t), faqLd(t.faq)]}
+>
+  <section class="fast">
+    <div class="fast__media"><Bilde navn={t.banner_bilde} alt={t.banner_alt} sizes="100vw" lazy={false} prioritet /></div>
+    <div class="fast__innhold banner">
+      <div class="ramme">
+        <Smuler smuler={smuler} />
+        <p class="stikkord">{t.stikk}</p>
+        <h1 class="sig linjer"><Linjer tekst={t.h1} /></h1>
+        <p class="banner__ingress">{t.ingress}</p>
+        <div class="knapperad">
+          <a class="knapp knapp--messing" href="/kontakt/">Be om gratis befaring <Ikon navn="pil" /></a>
+          <a class="knapp knapp--tom" href={`tel:${TLF_URI}`}><Ikon navn="tlf" />{TLF_VIS}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seksjon">
+    <div class="ramme">
+      <div class="delt">
+        <div class="sig">
+          <h2>{t.listetittel}</h2>
+        </div>
+        <div class="sig sig-1">
+          <div style="max-width:60ch;color:var(--dempet);font-size:1.0625rem">{t.brodtekst.map((a) => <p set:html={a} />)}</div>
+          <ul class="hakeliste hakeliste--2" style="margin-top:2.25rem">{t.punkter.map((p) => <li set:html={p} />)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {t.ekstra && <Fragment set:html={t.ekstra} />}
+
+  <section class="seksjon flate-1">
+    <div class="ramme">
+      <div class="delt delt--midt">
+        <figure class="figur sig">
+          <Bilde navn={t.figurbilde} alt={t.figuralt} sizes="(min-width: 900px) 620px, 92vw" />
+          <figcaption set:html={t.figurtekst} />
+        </figure>
+        <div class="sig sig-1">
+          <p class="stikkord">Spørsmål og svar</p>
+          <h2>Godt å vite.</h2>
+          <div style="margin-top:2rem"><Sporsmaal par={t.faq} /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Oppfordring />
+</Side>

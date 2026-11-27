@@ -1,0 +1,8 @@
+---
+// Én overskrift, delt i linjer som sklir opp én etter én («|» = linjeskift).
+// Mellomrommet mellom linjene er ikke pynt: uten det leser skjermlesere og
+// utklippstavla «hatt» + «hendene» som «hatthendene».
+import { linjer } from '../lib/tekst.mjs';
+const { tekst } = Astro.props;
+---
+{linjer(tekst).map((b, i) => <Fragment>{i > 0 && ' '}<span class="linje"><span style={`--i:${i}`}>{b}</span></span></Fragment>)}

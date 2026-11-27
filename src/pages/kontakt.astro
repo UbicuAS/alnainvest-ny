@@ -1,0 +1,113 @@
+---
+import Side from '../layouts/Side.astro';
+import Bilde from '../components/Bilde.astro';
+import Ikon from '../components/Ikon.astro';
+import Linjer from '../components/Linjer.astro';
+import Oppfordring from '../components/Oppfordring.astro';
+import Smuler from '../components/Smuler.astro';
+import { ADRESSE, DOMENE, EPOST, FIRMA, FORHANDSVISNING, ORGNR, POSTNR, POSTSTED, TLF_URI, TLF_VIS } from '../data/firma.mjs';
+import { brodsmulerLd } from '../data/strukturert.mjs';
+
+const smuler = [['/', 'Forside'], ['/kontakt/', 'Kontakt']];
+const kontaktLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  '@id': `${DOMENE}/kontakt/#side`,
+  url: `${DOMENE}/kontakt/`,
+  name: `Kontakt ${FIRMA}`,
+  about: { '@id': `${DOMENE}/#organisasjon` },
+  mainEntity: { '@id': `${DOMENE}/#organisasjon` },
+};
+const emner = ['Malerarbeid', 'Tømrerarbeid', 'Eiendomsutleie — ledige boliger', 'Annet'];
+---
+<Side
+  tittel={`Kontakt ${FIRMA} — gratis befaring i Oslo`}
+  beskrivelse={`Ring ${TLF_VIS} eller send oss en melding. Vi kommer på gratis befaring og gir deg et uforpliktende tilbud på maler- eller tømrerarbeid i Oslo-området.`}
+  kanonisk="/kontakt/"
+  aktiv="/kontakt/"
+  paaBilde
+  ld={[brodsmulerLd(smuler), kontaktLd]}
+>
+  {/* Turnstile (spamvern) lastes bare i drift. GitHub Pages kan ikke kjøre skjema.php. */}
+  {!FORHANDSVISNING && <script is:inline slot="hode" src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+  <section class="fast">
+    <div class="fast__media"><Bilde navn="liljeveien-17a" alt="Tomannsbolig i Liljeveien 17 i Oslo" sizes="100vw" lazy={false} prioritet /></div>
+    <div class="fast__innhold banner">
+      <div class="ramme">
+        <Smuler smuler={smuler} />
+        <p class="stikkord">Kontakt</p>
+        <h1 class="sig linjer"><Linjer tekst="Ta kontakt for|gratis befaring." /></h1>
+        <p class="banner__ingress">Fortell oss kort hva det gjelder, så kommer vi ut og ser på jobben. Befaring og veiledning koster ingenting og forplikter deg ikke til noe.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seksjon">
+    <div class="ramme">
+      <div class="delt">
+        <div class="sig">
+          <h2>Snakk med oss.</h2>
+          <dl class="kontaktliste" style="margin-top:2.5rem">
+            <div>
+              <dt class="kontaktliste__merkelapp">Telefon</dt>
+              <dd style="margin:0"><a class="kontaktliste__verdi" href={`tel:${TLF_URI}`}>{TLF_VIS}</a></dd>
+            </div>
+            <div>
+              <dt class="kontaktliste__merkelapp">E-post</dt>
+              <dd style="margin:0"><a class="kontaktliste__verdi" href={`mailto:${EPOST}`}>{EPOST}</a></dd>
+            </div>
+            <div>
+              <dt class="kontaktliste__merkelapp">Besøks- og postadresse</dt>
+              <dd style="margin:0"><span class="kontaktliste__verdi">{ADRESSE}<br>{POSTNR} {POSTSTED}</span></dd>
+            </div>
+            <div>
+              <dt class="kontaktliste__merkelapp">Organisasjonsnummer</dt>
+              <dd style="margin:0;font-size:1.0625rem;font-weight:500;padding-top:.3rem">{ORGNR}</dd>
+            </div>
+          </dl>
+          <p class="liten" style="margin-top:2.5rem;max-width:34ch">Vi svarer normalt innen én virkedag. Haster det, er telefonen raskeste vei.</p>
+        </div>
+
+        <div class="sig sig-1">
+          <h2 style="font-family:var(--sans);font-size:1.3125rem;font-weight:600">Send oss en melding</h2>
+          <form class="skjema" id="kontaktskjema" action="/skjema.php" method="post" style="margin-top:1.75rem" data-forhandsvisning={FORHANDSVISNING ? '1' : undefined}>
+            <div class="skjema__par">
+              <div class="felt">
+                <label for="navn">Navn</label>
+                <input type="text" id="navn" name="navn" autocomplete="name" required maxlength="100">
+              </div>
+              <div class="felt">
+                <label for="telefon">Telefon</label>
+                <input type="tel" id="telefon" name="telefon" autocomplete="tel" maxlength="25">
+              </div>
+            </div>
+            <div class="felt">
+              <label for="epost">E-post</label>
+              <input type="email" id="epost" name="epost" autocomplete="email" required maxlength="190">
+            </div>
+            <div class="felt">
+              <label for="emne">Hva gjelder det?</label>
+              <select id="emne" name="emne">{emner.map((e) => <option>{e}</option>)}</select>
+            </div>
+            <div class="felt">
+              <label for="melding">Melding</label>
+              <textarea id="melding" name="melding" required minlength="10" maxlength="5000" placeholder="Fortell kort om jobben — hva slags bygg, omtrent hvor stort, og når du ser for deg at det skal gjøres."></textarea>
+            </div>
+            <div class="honning" aria-hidden="true">
+              <label for="firma">Firma (la stå tom)</label>
+              <input type="text" id="firma" name="firma" tabindex="-1" autocomplete="off">
+            </div>
+            {!FORHANDSVISNING && <div class="cf-turnstile" data-sitekey="TURNSTILE_SITEKEY" data-theme="light" data-language="nb"></div>}
+            <p class="samtykke">Vi bruker opplysningene bare til å svare deg. Les mer i <a href="/personvern/">personvernerklæringen</a>.</p>
+            <div class="skjema__svar" aria-live="polite"></div>
+            <button class="knapp" type="submit" style="justify-self:start">Send melding <Ikon navn="pil" /></button>
+          </form>
+          <noscript><p class="liten" style="margin-top:1rem">Skjemaet krever JavaScript. Ring oss gjerne på {TLF_VIS} eller send e-post til {EPOST}.</p></noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Oppfordring tittel="Vi kommer gjerne ut og ser på det." tekst="Befaringen er gratis, og du får et skriftlig tilbud du kan tenke på i fred." />
+</Side>
